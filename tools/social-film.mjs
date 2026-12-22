@@ -86,7 +86,7 @@ export async function prepareSocial({chapters,duration}){
      shot.build=0;shot.age=1;shot.exposure=1.22;shot.y=.128
      break
     case 2:
-     move([.44,1.202,.327,.681,-.91,.19],[.422,1.202,.32,.626,-.215,.277])
+     move([.363,1.187,.212,.681,-.91,.19],[.345,1.187,.205,.626,-.215,.277])
      shot.build=0;shot.age=1;shot.exposure=1.32;shot.light=-51;shot.y=.119
      break
     case 3:
@@ -94,7 +94,7 @@ export async function prepareSocial({chapters,duration}){
      shot.build=.14+.86*r(.02,.93);shot.age=1-r(.16,.99);shot.y=.129
      break
     case 4:
-     move([.271,1.156,.26,1.09,.13,.13],[.067,1.19,.058,4.15,-.476,.072],r(.07,1))
+     move([.24,1.143,.204,1.09,-.26,.11],[.067,1.19,.058,4.15,-.476,.072],r(.07,1))
      shot.y=.118
      break
     case 5:

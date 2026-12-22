@@ -1,3 +1,4 @@
+import {leftWrist} from './bronze.js'
 import {photos} from './references.js'
 import * as T from 'three'
 const data=__FIT__
@@ -12,7 +13,7 @@ const frames={
  Turn:{box:[0,0,640,956],center:[.014,2.007,.02],lines:[[0,1,2],[3,4,6,5,3],[7,8,9,10,11],[12,13],[18,20,19]]},
  Detail:{box:[0,0,960,640],center:[.014,2.007,.02],lines:[[0,1,2],[3,4,6,5,3],[7,8,9,10,11],[12,13]]},
  Side:{box:[0,0,640,785],center:[.014,2.007,.02],lines:[[0,1,3,2,0],[4,5],[6,7],[11,10,6,4,8,9]]},
- MuseumHand:{box:[796,140,530,740],center:[.44,1.27,.324],lines:[[0,2,3,8,4,5,6,7,11,1],[8,9,10],[9,5],[10,6]]}
+ MuseumHand:{box:[796,140,530,740],center:leftWrist,lines:[[0,2,3,8,4,5,6,7,11,1],[8,9,10],[9,5],[10,6]]}
 }
 // The fit is orthographic. Use exactly those axes in the live comparison
 // so that the front photograph and its projection share the same crop.

@@ -78,7 +78,7 @@ In the viewer, drag to rotate and scroll or pinch to zoom. **Surface** sets ligh
 
 ## How close is it?
 
-The model (edition 18) is checked against the photographs. The table shows the mean absolute brightness difference, on a 0–255 scale, between each photograph and the render under the fitted camera and light. Lower is closer.
+The model (edition 19) is checked against the photographs. The table shows the mean absolute brightness difference, on a 0–255 scale, between each photograph and the render under the fitted camera and light. Lower is closer.
 
 | Region or view | Difference |
 | --- | ---: |

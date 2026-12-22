@@ -1,4 +1,4 @@
-Anahit Project, edition 18. Geometry and browser review.
+Anahit Project, edition 19. Geometry and browser review.
 The 35 paired dimensions are fit constraints on the photo-based meshes.
 Differences are numerical residuals of the model fit. They do not give the
 physical measurement uncertainty of either original hand.
@@ -18,22 +18,22 @@ Head 8151 vertices adjusted in the mouth or jaw. Max shift outside jaw 0.00034 p
 Maximum replay coordinate difference 0.00088 pixels
 Profile -1 jaw normal turn, median and 95th percentile [0.34 3.55]
 Profile 1 jaw normal turn, median and 95th percentile [0.47 4.52]
-Verified unchanged left hand, eyes, ears, body and garments since edition 17
-web identical geometry on 5 meshes. Changed only ['Fall', 'Grip', 'Hair', 'Hand', 'Head', 'Inlay', 'InlayCore', 'InlayIris', 'Lip', 'Neck', 'Right', 'Void']
+Only the left arm and its drapery changed since edition 18
+web identical geometry on 4 meshes. Changed only ['Fall', 'Grip', 'Hair', 'Hand', 'Head', 'Inlay', 'InlayCore', 'InlayIris', 'Lip', 'Mantle', 'Neck', 'Right', 'Void']
 Chin closed along 203 rim edges
 Head 2752 vertices adjusted in the mouth or jaw. Max shift outside jaw 0.000329 pixels
 Maximum replay coordinate difference 0.000706 pixels
 Profile -1 jaw normal turn, median and 95th percentile [0.6 4.4]
 Profile 1 jaw normal turn, median and 95th percentile [0.46 9.02]
-Verified unchanged left hand, eyes, ears, body and garments since edition 17
-lite identical geometry on 5 meshes. Changed only ['Fall', 'Grip', 'Hair', 'Hand', 'Head', 'Inlay', 'InlayCore', 'InlayIris', 'Lip', 'Neck', 'Right', 'Void']
+Only the left arm and its drapery changed since edition 18
+lite identical geometry on 4 meshes. Changed only ['Fall', 'Grip', 'Hair', 'Hand', 'Head', 'Inlay', 'InlayCore', 'InlayIris', 'Lip', 'Mantle', 'Neck', 'Right', 'Void']
 Chin closed along 578 rim edges
 Head 22200 vertices adjusted in the mouth or jaw. Max shift outside jaw 0.000345 pixels
 Maximum replay coordinate difference 0.001004 pixels
 Profile -1 jaw normal turn, median and 95th percentile [0.32 3.63]
 Profile 1 jaw normal turn, median and 95th percentile [0.49 4.54]
-Verified unchanged left hand, eyes, ears, body and garments since edition 17
-master identical geometry on 5 meshes. Changed only ['Fall', 'Grip', 'Hair', 'Hand', 'Head', 'Lip', 'Neck', 'Right', 'Void']
+Only the left arm and its drapery changed since edition 18
+master identical geometry on 4 meshes. Changed only ['Fall', 'Grip', 'Hair', 'Hand', 'Head', 'Lip', 'Mantle', 'Neck', 'Right', 'Void']
 Paired finger measurements from site/assets/anahit.glb
 Lengths of guide segments and two diameters at 56, 33.5 and 11.5 mm from the tip. All values in mm.
 little  L  84.787  17.873  17.397  19.167  16.736  18.383  17.900
@@ -46,7 +46,7 @@ index   L  80.682  24.698  20.941  26.130  20.176  23.955  17.922
 index   R  80.682  24.698  20.941  26.130  20.176  23.955  17.922
 thumb   L  80.560  25.498  27.751  24.548  26.103  22.919  24.280
 thumb   R  80.561  25.498  27.751  24.548  26.103  22.919  24.280
-Largest difference in 35 measurements 0.00024 mm
+Largest difference in 35 measurements 0.00023 mm
 little to ring minimum sampled lateral gap 3.54 mm
 ring to middle minimum sampled lateral gap 1.93 mm
 middle to index minimum sampled lateral gap 3.37 mm
@@ -71,6 +71,11 @@ Left sole, heel through toes in cm [0.008, 0.008, 0.008, 0.008, 0.008, 0.009, 0.
 Left little tip visible in 249 of 249 samples
 Left ring tip visible in 249 of 249 samples
 Left middle tip visible in 249 of 249 samples
+Mantle samples inside hanging pleats at 106 cm span 6.34 cm
+Mantle samples inside hanging pleats at 107 cm span 5.32 cm
+Mantle samples inside hanging pleats at 108 cm span 4.72 cm
+Grip samples inside hanging pleats at 113 cm span 6.88 cm
+Grip samples inside hanging pleats at 114 cm span 6.83 cm
 Paired finger measurements from site/assets/lite.glb
 Lengths of guide segments and two diameters at 56, 33.5 and 11.5 mm from the tip. All values in mm.
 little  L  83.608  17.427  17.256  18.743  15.869  18.322  17.595
@@ -83,7 +88,7 @@ index   L  80.395  24.465  20.865  25.842  20.075  23.667  17.761
 index   R  80.395  24.465  20.865  25.842  20.075  23.667  17.761
 thumb   L  80.668  25.279  27.807  24.269  25.990  22.663  24.066
 thumb   R  80.668  25.279  27.807  24.269  25.990  22.663  24.066
-Largest difference in 35 measurements 0.00030 mm
+Largest difference in 35 measurements 0.00024 mm
 little to ring minimum sampled lateral gap 3.75 mm
 ring to middle minimum sampled lateral gap 2.04 mm
 middle to index minimum sampled lateral gap 3.38 mm
@@ -108,6 +113,11 @@ Left sole, heel through toes in cm [0.008, 0.008, 0.008, 0.008, 0.009, 0.009, 0.
 Left little tip visible in 249 of 249 samples
 Left ring tip visible in 249 of 249 samples
 Left middle tip visible in 249 of 249 samples
+Mantle samples inside hanging pleats at 106 cm span 6.01 cm
+Mantle samples inside hanging pleats at 107 cm span 4.87 cm
+Mantle samples inside hanging pleats at 108 cm span 4.42 cm
+Grip samples inside hanging pleats at 113 cm span 6.30 cm
+Grip samples inside hanging pleats at 114 cm span 6.65 cm
 Paired finger measurements from master/Anahit.glb
 Lengths of guide segments and two diameters at 56, 33.5 and 11.5 mm from the tip. All values in mm.
 little  L  84.927  17.811  17.218  19.155  16.685  18.456  18.005
@@ -145,14 +155,26 @@ Left sole, heel through toes in cm [0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.
 Left little tip visible in 249 of 249 samples
 Left ring tip visible in 249 of 249 samples
 Left middle tip visible in 249 of 249 samples
+Mantle samples inside hanging pleats at 106 cm span 6.39 cm
+Mantle samples inside hanging pleats at 107 cm span 5.57 cm
+Mantle samples inside hanging pleats at 108 cm span 4.74 cm
+Grip samples inside hanging pleats at 113 cm span 6.91 cm
+Grip samples inside hanging pleats at 114 cm span 7.01 cm
 
-33 Playwright tests passed in Chrome. English, Armenian, desktop and phone layouts.
-Surface toggled by click and touch. Tested the finish after closing and reopening.
-Verified the dock in both languages at 21 screen sizes with the panel open and closed.
-The 2026 timeline and the opening of the 3D study passed in both languages.
-Twelve WebGL sheets cover 48 angles in each of bronze, clay and wireframe.
-The portable comparison contains 17 before and after pairs.
-All 1,140 film frames rendered and the H.264 export decoded without errors.
+Comparison with the edition 18 exports before the pose change
+lite Hand 26986 vertices checked in the original hand frame. Largest shift after removing the translation 0.0001133 mm
+lite Grip 2105 vertices checked in the original hand frame. Largest shift after removing the translation 0.0001091 mm
+web Hand 81280 vertices checked in the original hand frame. Largest shift after removing the translation 0.0001133 mm
+web Grip 6104 vertices checked in the original hand frame. Largest shift after removing the translation 0.0001091 mm
+master Hand 221712 vertices checked in the original hand frame. Largest shift after removing the translation 0.0001133 mm
+master Grip 16497 vertices checked in the original hand frame. Largest shift after removing the translation 0.0001091 mm
+
+33 Playwright tests passed in Chrome on desktop and phone layouts in English and Armenian.
+The Surface control, panel state, timeline, viewer, story and legacy comparisons passed.
+Twelve WebGL sheets cover 52 angles in each of bronze, clay and wireframe.
+The portable comparison contains 21 before and after pairs, including four mantle views.
+
+Exhibition film
 [STREAM]
 codec_name=h264
 width=1920
@@ -163,12 +185,7 @@ nb_frames=1140
 [/SIDE_DATA]
 [/STREAM]
 
-Social edition with ten English captions. Checks ran on every rendered frame.
-The caption bounds exclude the bottom 380 pixels and the rightmost 149 pixels.
-All frames were decoded and checked for blank output and unexpected cuts.
-Anahit-Film.mp4 Decoded 1140 frames. Frame count, dimensions, streams, duration and fast start checked.
-Anahit-Social.mp4 Decoded 1140 frames. Frame count, dimensions, streams, duration and fast start checked.
-Minimum 99.7th percentile luma across the social film 151.0 Large frame changes [ 114  228  456  570  684  685  798 1026]
+Social film with ten captioned scenes
 [STREAM]
 codec_name=h264
 width=1080
@@ -176,7 +193,7 @@ height=1920
 pix_fmt=yuv420p
 r_frame_rate=30/1
 duration=38.000000
-bit_rate=6354041
+bit_rate=6254439
 nb_frames=1140
 [SIDE_DATA]
 [/SIDE_DATA]
@@ -190,6 +207,10 @@ duration=38.000000
 bit_rate=191892
 nb_frames=1783
 [/STREAM]
+
+Anahit-Film.mp4 Decoded 1140 frames. Frame count, dimensions, streams, duration and fast start checked.
+Anahit-Social.mp4 Decoded 1140 frames. Frame count, dimensions, streams, duration and fast start checked.
+Minimum 99.7th percentile luma across the social film 153.0 Large frame changes [ 114  228  456  570  684  685  798 1026]
 
 Input Integrated:    -15.0 LUFS
 Input True Peak:      -5.8 dBTP

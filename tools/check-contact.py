@@ -1,6 +1,7 @@
 """Check front-view clearance between the free hand and the folded textiles."""
 from study import js, v, f
 from dense import render
+from drapery import SHIFT
 import numpy as np
 
 names = [m['name'] for m in js['meshes'] if not m['name'].startswith('Inlay')]
@@ -86,7 +87,7 @@ basis=axes(2.93,-.26,0)
 camera=np.vstack((basis,np.cross(basis[1],basis[0])))
 def grip_depth(name):
     k=names.index(name)
-    xyz=(v[k][:,:3]-[43.4,116.25,32.7])@camera.T*[20,20,1]+[250,256,0]
+    xyz=(v[k][:,:3]-SHIFT-[43.4,116.25,32.7])@camera.T*[20,20,1]+[250,256,0]
     return render(xyz,f[k].reshape(-1,3)-f[k].min(),np.ones(len(xyz)),500,512)[0]
 fingers=grip_depth('Hand')
 gather=np.maximum(grip_depth('Grip'),grip_depth('Fall'))
@@ -96,3 +97,32 @@ for label,x,y in [('little',210,265),('ring',258,268),('middle',304,277)]:
     seen=patch&(fingers>gather)&(fingers>-100)
     print(f'Left {label} tip visible in {seen.sum()} of {patch.sum()} samples')
     assert seen.sum()>.96*patch.sum(),label
+
+# Test the actual 3D overlap underneath the thumb. At each height, cast
+# rays along +Z from the wrap or the held fold. An odd crossing count
+# places the sample inside the pleats hanging from the hand.
+def overlap(points, panels, height):
+    points=points[(abs(points[:,1]-height)<.49)&(points[:,0]>24)&(points[:,2]>13)]
+    strip=panels[(panels[:,:,1].min(1)<height+.5)&(panels[:,:,1].max(1)>height-.5)]
+    a,b,c=strip.transpose(1,0,2)
+    dx,dy,dz=(b-a).T
+    ex,ey,ez=(c-a).T
+    area=dx*ey-dy*ex
+    inside=[]
+    for j in range(0,len(points),128):
+        batch=points[j:j+128]
+        x,y,z=(batch[:,None,:]-a).transpose(2,0,1)
+        with np.errstate(divide='ignore',invalid='ignore'):
+            u=(x*ey-y*ex)/area
+            w=(y*dx-x*dy)/area
+            hits=(u>=0)&(w>=0)&(u+w<1)&(u*dz+w*ez>z)
+        inside.extend(batch[hits.sum(1)%2==1,0])
+    return np.ptp(inside) if inside else 0.
+
+k=names.index('Fall')
+panels=v[k][:,:3][f[k].reshape(-1,3)-f[k].min()].astype(float)
+for name,heights in [('Mantle',[106,107,108]),('Grip',[113,114])]:
+    for height in heights:
+        span=overlap(v[names.index(name)][:,:3],panels,height)
+        print(f'{name} samples inside hanging pleats at {height} cm span {span:.2f} cm')
+        assert span>3.5, (name,height,span)

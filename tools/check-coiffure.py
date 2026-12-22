@@ -155,6 +155,7 @@ if __name__=='__main__':
     portrait=json.loads((previous/'geometry.json').read_text())
     face=np.load(previous/'face.npz')
     last=json.loads(Path('qa/history/detail-v17/geometry.json').read_text())
+    drape=json.loads(Path('qa/history/drape-v18/geometry.json').read_text())
     neck=np.load('qa/history/detail-v17/neck.npz')
     # The initial registration selects slightly different vertices on each grid.
     cameras=json.loads((prior/'cameras.json').read_text())
@@ -162,15 +163,17 @@ if __name__=='__main__':
         camera=projection(cameras[key],axes)
         current=check_model(path,{'web':1,'lite':.58,'master':1.65}[key],camera,{name:face[key+name] for name in ('Head','Void','Lip')}|{'Neck':neck[key]})
         assert current.keys()==approved[key].keys(),key
-        changes={k for k,v in current.items() if last[key][k]!=v}
+        changes={k for k,v in drape[key].items() if last[key][k]!=v}
         assert changes=={'Right','Head','Lip','Void','Neck','Hair'},(key,changes)
-        print('Verified unchanged left hand, eyes, ears, body and garments since edition 17')
+        posed={k for k,v in current.items() if drape[key][k]!=v}
+        assert posed=={'Hand','Grip','Mantle','Fall'},(key,posed)
+        print('Only the left arm and its drapery changed since edition 18')
         changed={name for name in reference[key] if reference[key][name]!=approved[key][name]}
         assert changed=={'Hair','Return','Neck'},(key,changed)
         changed={name for name in portrait[key] if portrait[key][name]!=reference[key][name]}
         assert changed=={'Head','Void','Right','Feet'},(key,changed)
         changed={name for name in current if current[name]!=portrait[key][name]}
-        expected={'Head','Lip','Void','Right','Hand','Grip','Fall','Neck','Hair'}
+        expected={'Head','Lip','Void','Right','Hand','Grip','Fall','Mantle','Neck','Hair'}
         if key!='master':expected.update(('Inlay','InlayIris','InlayCore'))
         assert changed==expected,(key,changed)
         print(key,'identical geometry on',len(current)-len(changed),'meshes. Changed only',sorted(changed))

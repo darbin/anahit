@@ -1,5 +1,6 @@
 """Orthographic model plates for the front and museum camera fits. No photographic pixels are copied."""
 from study import *
+from drapery import WRIST
 from registration import axes
 fits=json.loads(Path('docs/registration.json').read_text())
 def plate(key,crop,center,sz):
@@ -28,7 +29,7 @@ def plate(key,crop,center,sz):
     payload=struct.pack('II',len(zz),len(ff))+zz.tobytes()+ff.tobytes()
     b=subprocess.check_output(['tools/bake',*map(str,[sz,0,0,0,w/scale,0,0])],input=payload)
     Image.open(io.BytesIO(b)).save('qa/plates/'+key+'.png')
-plate('MuseumHand',[693,125,750],[44,127,32.4],750)
+plate('MuseumHand',[693,125,750],WRIST,750)
 plate('Prins',[-63.5,0,600],[1.4,200.7,2],600)
 plate('MuseumProfile',[846,229,554],[1.4,200.7,2],554)
 

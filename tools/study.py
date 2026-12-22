@@ -21,5 +21,6 @@ def study(name,target,angle=-.21,sz=600,el=0):
  Image.open(io.BytesIO(b)).save('qa/'+name+'.png')
 head=[1,217,1,40]
 full=[4,117,0,252]
-hand=[43,119,25,48]
+from drapery import SHIFT
+hand=[*(SHIFT+[43,119,33]),38]
 if __name__=='__main__':exec(sys.argv[1])

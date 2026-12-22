@@ -1,6 +1,6 @@
 # Research notes
 
-Edition 18 of the reconstruction. Explore it at [anahit.online](https://anahit.online), or download the models from the [releases](https://github.com/darbin/anahit/releases/latest). To rebuild or check the geometry, see [CONTRIBUTING.md](../CONTRIBUTING.md#working-locally).
+Edition 19 of the reconstruction. Explore it at [anahit.online](https://anahit.online), or download the models from the [releases](https://github.com/darbin/anahit/releases/latest). To rebuild or check the geometry, see [CONTRIBUTING.md](../CONTRIBUTING.md#working-locally).
 
 ## What to inspect
 
@@ -18,6 +18,12 @@ Edition 18 of the reconstruction. Explore it at [anahit.online](https://anahit.o
 
 The right arm uses one connected surface through the wrist, thumb web and all five fingertips. The right fingers follow the sizes of the fitted left fingers. The base of the right thumb sits closer to the wrist. The web opens away from the index finger and the pad turns down toward the fold. The left fingers curl at different heights around a compressed fold. The lower edge of that fold turns inward to keep the fingertips visible from the back. The upper lip has a fuller bow and the opening tapers at both corners. The two forehead curls follow separate curves from the parting to their tips. The cheek and neck share a rounded transition, with the small ringlets seated on its surface. The eye inserts sit beneath the two original lid openings. Each has a curved glass bed, an iris and a pupil. The aged fragment view keeps the sockets open.
 
+## The left hand and mantle
+
+The [sitter portrait](../site/assets/Sitter-full.png) guided the gesture in edition 19. The left hand gathers the waist wrap at the hip. Its pleats open beside the long skirt. The surviving fold establishes that the hand held cloth. The connection to the dress is an artistic interpretation.
+
+[Before and after](../qa/screenshots/Mantle.jpg) · [Four angles](../qa/plates/Mantle.png)
+
 ## Review from multiple angles
 
 Compare the same-scale hand studies in [bronze](../qa/screenshots/angles/hands-bronze.jpg), [clay](../qa/screenshots/angles/hands-clay.jpg) and [wireframe](../qa/screenshots/angles/hands-wire.jpg). Inspect the [thumb from four directions](../qa/screenshots/angles/detail-bronze.jpg), [the web and joints](../qa/screenshots/angles/detail-wire.jpg) and [the full orbit and proportions](../qa/screenshots/angles/figure-bronze.jpg). The [review procedure](review.md) describes how the measurements and renders are repeated.
@@ -32,7 +38,7 @@ The [Garni terrace](../site/assets/Garni.png) is an illustrated backdrop that fo
 
 The [saved comparisons](portrait.json) use absolute brightness differences on a 0–255 scale. A lower value means a closer match under the fitted camera and light. All three editions use the same photographic regions. These photographs also guided the reconstruction, so agreement cannot establish the shape of unseen surfaces.
 
-| Region or view | Edition 15 | Edition 17 | Edition 18 |
+| Region or view | Edition 15 | Edition 17 | Editions 18 and 19 |
 | --- | ---: | ---: | ---: |
 | Mouth, 5,772 pixels | 16.520 | 14.109 | 15.929 |
 | Frontal face, 61,171 pixels | 11.640 | 11.428 | 11.616 |
@@ -47,7 +53,7 @@ The fuller mouth gives a larger brightness difference than [edition 17](../qa/hi
 
 The 12 left-hand landmarks moved from 7.651 to 6.287 pixels RMS in the [web camera fit](registration.json). The two [eye openings](apertures.json) together differ from the traced frontal mask at six of 2,203 pixels in the union. This test measures the rims only. The optional inserts are conjectural. The [nose comparison](https://anahit.online/Face-match.html#profile) uses edition 14 and the [coiffure comparison](https://anahit.online/Face-match.html#hair) uses edition 13. **Previous version** in the main study uses edition 15.
 
-The [geometry checks](validation.txt) measure 35 dimensions for each pair of hands in all three exports. The web wrists span 87.45 and 87.56 mm at the sampled locations. The four fingers span 106.08 and 106.34 mm. Each web fingertip has a sample within 0.09 mm of the cloth along the view axis. None of 69,872 overlapping front samples place fabric in front of the hand. These local checks cannot establish clearance over every triangle. The calibrated left-hand grip remains fixed.
+The [geometry checks](validation.txt) measure 35 dimensions for each pair of hands in all three exports. The web wrists span 87.45 and 87.56 mm at the sampled locations. The four fingers span 106.08 and 106.34 mm. Each web fingertip has a sample within 0.09 mm of the cloth along the view axis. None of 69,872 overlapping front samples place fabric in front of the hand. These local checks cannot establish clearance over every triangle. The fitted left fingers and held fold move together. Across the three exports, samples of the wrap inside the hanging pleats span at least 4.42 cm at each of the three tested heights.
 
 Across the head and neck boundary, the 95th percentile of the angle between adjacent surface normals fell from 91.92° to 3.55° on one profile and from 79.89° to 4.52° on the other in the web model. The two surfaces retain separate identities in the evidence view. The underside of the chin is closed at every edge of the bottom ring.
 

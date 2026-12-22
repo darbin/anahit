@@ -5,6 +5,7 @@ import sys
 import numpy as np
 from hand_dimensions import measure,LABELS
 from right_hand import origin,frame,unit,cage
+from drapery import SHIFT
 from study import js,v,f
 
 def read_mesh(name):
@@ -15,6 +16,8 @@ def read_mesh(name):
 def check():
     left,lf=read_mesh('Hand')
     right,rf=read_mesh('Right')
+    # Compare both hands in the original measurement frame.
+    left -= SHIFT
     reference=measure(left,lf,True)
     actual=measure(right,rf,False)
     print('Paired finger measurements from',os.environ['ANAHIT_GLTF'])

@@ -1,6 +1,7 @@
 """Studio renders of the exported mesh, using the baked ambient occlusion."""
 from study import *
 import study
+from drapery import SHIFT
 verts=[];faces=[];off=0
 materials={'Void':1,'Lip':2,'Hair':3,'Return':3}
 for xyz,tri,m in zip(study.v,study.f,[m for m in js['meshes'] if not m['name'].startswith('Inlay')]):
@@ -41,12 +42,13 @@ for name,w,h,camera in [
     ('Toes',1500,870,[1,8.2,24,-.11,.414,32.5]),
     ('Mouth',1000,910,[.3,208,14,-.122,-.03,10.4]),
     ('MouthTurn',990,960,[.3,208,14,.642,.052,12.2]),
-    ('Grip',1060,1240,[42.6,117.6,34,-.42,-.21,30.5]),
-    ('GripReturn',950,970,[43.4,116.25,32.7,2.93,-.26,26.2]),
+    ('Grip',1060,1240,[*(SHIFT+[42.6,117.6,34]),-.42,-.21,30.5]),
+    ('GripReturn',950,970,[*(SHIFT+[43.4,116.25,32.7]),2.93,-.26,26.2]),
     ('Stance',1250,1460,[1,52,7,-.17,.061,124]),
     ('Reverse',1210,1660,[1.8,63,6,-2.81,.083,146]),
     ('Step',1390,820,[1,14,8,-.53,.24,49]),
     ('HandProfile',1120,1240,[-12,109,25,.78,-.18,32.4]),
     ('RestingHand',1060,1240,[-12,109,25,-.26,.09,31.4])]:
     proof('qa/plates/'+name+'.png',w,h,camera)
+proof('qa/plates/Mantle.png',680,790,[21,111,19,0,.085,86],[-.53,.08,1.28,2.64])
 proof('qa/plates/Whole.png',970,1620,[5.1,110,8,0,.071,272],[-1.18,.109,2.61])

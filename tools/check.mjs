@@ -37,7 +37,7 @@ for(const file of ['site/assets/lite.glb','site/assets/anahit.glb','master/Anahi
  assert.equal(scenes.length,file.startsWith('master')?1:2)
  assert.ok(!scene.getObjectByName('Inlay'))
  if(scenes[1])assert.deepEqual(scenes[1].children.map(o=>o.name).sort(),['Inlay','InlayCore','InlayIris'])
- for(const name of ['Head','Hair','Ear','Lip','Void','Neck','Hand','Right','Grip','Return','Feet','Chiton','Mantle'])assert.ok(scene.getObjectByName(name),name)
+ for(const name of ['Head','Hair','Ear','Lip','Void','Neck','Hand','Right','Grip','Return','Feet','Chiton','Mantle','Fall'])assert.ok(scene.getObjectByName(name),name)
  let triangles=0
  for(const root of scenes) root.traverse(mesh=>{
   if(!mesh.isMesh)return

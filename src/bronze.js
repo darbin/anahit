@@ -5,6 +5,8 @@ import * as T from 'three'
 // Inlays, interior recesses and evidence colours intentionally have distinct optics.
 const ids = ['Head','Hair','Ear','Lip','Void','Return','Inlay','InlayIris','InlayCore','Neck','Hand','Grip','Chiton','Mantle','Right','Fall','Feet']
 export const uniforms = Object.fromEntries(Object.entries({age:1,build:0,diagram:0,atlas:null,handLight:1,insets:0}).map(([k,value])=>[k,{value}]))
+// Fitted wrist centre in metres after the arm is posed in drapery.py.
+export const leftWrist = [.363,1.255,.209]
 const defs = `
 varying vec3 P;
 varying vec3 N;
@@ -26,7 +28,7 @@ bool headpiece=part<5. || (part==5. && P.y>2.18 && P.z>-.104);
 bool eye=part>=6. && part<=8.;
 // Approximate the open palm-side wall in museum views 3 and 5.
 // Use wrist coordinates so the cut stays fixed when the camera moves.
-vec3 wrist=P-vec3(.44,1.27,.324);
+vec3 wrist=P-vec3(${leftWrist.join(',')});
 float along=dot(wrist.yz,vec2(.59,-.79));
 float depth=dot(wrist.yz,vec2(.8,.6));
 float edge=-.0087+.19*wrist.x-.018*smoothstep(.02,.04,-wrist.x);

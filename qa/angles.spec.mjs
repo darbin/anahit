@@ -5,7 +5,7 @@ import {resolve} from 'node:path'
 import {writeFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 
-const right=[-.117,1.099,.252,.322],left=[.429,1.193,.343,.322]
+const right=[-.117,1.099,.252,.322],left=[.352,1.178,.228,.322]
 const thumb=[-.076,1.146,.258,.178]
 const hands=[
  ['Right · back',...right,0,0,'Right'],['Left · back',...left,0,0,'Hand'],
@@ -17,7 +17,8 @@ const detail=[
  ['Thumb · back',...thumb,0,0,'Right'],['Thumb · side',...thumb,.98,.45,'Right'],
  ['Thumb · palm',...thumb,Math.PI,-.1,'Right'],['Thumb · tip',...thumb,1.18,-.91,'Right'],
  ['Wrist · side',...right,-1.18,-.45,'Right'],['Wrist · above',...right,.09,.95,'Right'],
- ['Resting on cloth',...right,-.19,.02],['Gathering cloth',...left,-.51,.12]
+ ['Resting on cloth',...right,-.19,.02],['Gathering cloth',...left,-.51,.12],
+ ...[-.53,.08,1.28,2.64].map(a=>['Mantle · '+Math.round(a*180/Math.PI)+'°',.212,1.11,.197,.85,a,.085])
 ]
 const portrait=[
  ['Jaw · left',.087,2.05,.028,.207,1.55,-.065],
@@ -74,8 +75,9 @@ test('paired close-ups in the portable review',async({page},info)=>{
  const errors=[]
  page.on('pageerror',err=>errors.push(err.message))
  await page.goto(pathToFileURL(resolve('Changes.html')).href)
- await expect(page.locator('#view')).toContainText('Left side')
- for(const [i,count] of [4,4,5,4].entries()){
+ await expect(page.locator('#view')).toContainText('Three-quarter')
+ await expect(page.locator('figcaption').first()).toHaveText('Before · 18')
+ for(const [i,count] of [4,4,5,4,4].entries()){
   await page.locator('nav button').nth(i).click()
   const start=await page.locator('#view').textContent()
   for(let j=0;j<count;j++){
@@ -89,9 +91,11 @@ test('paired close-ups in the portable review',async({page},info)=>{
    await page.locator('#next').click()
   }
   await expect(page.locator('#view')).toHaveText(start)
-  await expect(page.locator('#orbit')).toHaveAttribute('href','Anahit.html?inspect='+['neck','lips','right','curls'][i])
+  await expect(page.locator('#orbit')).toHaveAttribute('href','Anahit.html?inspect='+['neck','lips','right','curls','left'][i])
  }
  await page.setViewportSize({width:1070,height:880})
+ await page.locator('nav button').last().click()
+ await page.screenshot({path:info.outputPath('mantle.jpg')})
  await page.locator('nav button').first().click()
  await page.screenshot({path:info.outputPath('comparison.jpg')})
  await page.setViewportSize({width:375,height:812})

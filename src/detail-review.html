@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Anahit Project · Four details</title>
+<title>Anahit Project · Five details</title>
 <style>
 *{box-sizing:border-box}
 body{margin:auto;padding:clamp(16px,4vw,46px);max-width:1110px;background:#11110f;color:#ede4d6;font:16px/1.5 Georgia,serif}
@@ -23,11 +23,11 @@ footer button{padding:3px 5px;color:#f0cf9e}
 @media(max-width:600px){section{grid-template-columns:1fr}figure{position:relative}figcaption{position:absolute;bottom:6px;background:#121210cc;padding:5px 9px}nav{font-size:15px}canvas{margin-top:0}}
 </style>
 <header><span>Anahit Project</span><a href="https://www.facebook.com/RemDarbinyan/">by Rem Darbinyan</a></header>
-<h1>Four details in bronze</h1>
+<h1>Five details in bronze</h1>
 <nav aria-label="Detail"></nav>
 <section>
-<figure><figcaption>Before · 17</figcaption><canvas width="498" height="498" aria-label="Previous cast"></canvas></figure>
-<figure><figcaption>Revised · 18</figcaption><canvas width="498" height="498" aria-label="Revised cast"></canvas></figure>
+<figure><figcaption>Before · 18</figcaption><canvas width="498" height="498" aria-label="Previous cast"></canvas></figure>
+<figure><figcaption>Revised · 19</figcaption><canvas width="498" height="498" aria-label="Revised cast"></canvas></figure>
 </section>
 <footer><div><button id="prev" aria-label="Previous angle">←</button> <span id="view" aria-live="polite"></span> <button id="next" aria-label="Next angle">→</button></div> <a id="orbit">Open in 3D ↗</a></footer>
 <p id="note"></p>
@@ -37,25 +37,28 @@ const detail=[
  ['Jaw and neck','neck',['Left side','Right side','From below','Three-quarter'],'The underside of the jaw turns into the neck. The small ringlets follow the new surface.'],
  ['Lips','lips',['Left turn','Near front','Right turn','Profile'],'The upper lip has a fuller bow. The opening narrows toward each corner.'],
  ['Right thumb','right',['Back of hand','Side','Palm','Tip','On the fold'],'The thumb starts closer to the wrist and turns toward the cloth. The proposed right hand follows the finger sizes of the fitted left hand.'],
- ['Forehead curls','curls',['Left turn','Near front','Right turn','Profile'],'Both strands emerge from the centre part and end in a finer, curved tip.']
+ ['Forehead curls','curls',['Left turn','Near front','Right turn','Profile'],'Both strands emerge from the centre part and end in a finer, curved tip.'],
+ ['Left hand and mantle','left',['Three-quarter','Near front','Side','Reverse'],'Follow the diagonal folds from her waist to her left hand. As in the imagined sitter portrait, she gathers her mantle at the hip and lets it fall beside the skirt.']
 ]
 const $=s=>document.querySelector(s)
 const pages=sheets.map(row=>row.map(src=>Object.assign(new Image(),{src})))
-let active=0,index=0
+let active=4,index=0
 const buttons=detail.map(([name],i)=>{
  const b=document.createElement('button')
  b.textContent=name
- b.onclick=()=>{active=i;index=[0,1,4,1][i];draw()}
+ b.onclick=()=>{active=i;index=[0,1,4,1,0][i];draw()}
  $('nav').append(b)
  return b
 })
 function draw(){
  const [name,target,angles,caption]=detail[active]
  index=(index+angles.length)%angles.length
- const r=active===2?1:0
- const tile=r?(index===4?6:index):[0,4,0,8][active]+index
+ const drape=active===4
+ const r=active===2||drape?1:0
+ const tile=active===2&&index===4?6:[0,4,0,8,8][active]+index
+ $('figcaption').textContent=drape?'Before · 18':'Before · 17'
  document.querySelectorAll('canvas').forEach((c,j)=>{
-  const img=pages[j][r]
+  const img=drape&&j===0?pages[0][2]:pages[j][r]
   if(!img.naturalWidth)return
   c.getContext('2d').drawImage(img,500*(tile%4),538*Math.floor(tile/4),498,498,0,0,498,498)
   c.setAttribute('aria-label',[j?'Revised':'Previous',name,angles[index]].join(' · '))

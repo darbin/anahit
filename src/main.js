@@ -115,7 +115,8 @@ function pose(n) {
  const fullSpan=intro&&portrait?5.65:playing?3.05:portrait?3.87:innerHeight<710?3.72:3.61
  return [
   [.05,1.156,.09,fullSpan,environment==='portico'?.91:.205,.024],[.005,2.116,.016,faceSpan,-.061,-.012],
-  [.434,1.209,.33,faceSpan*.79,-.66,.27],
+  U.build.value===0 ? [.357,1.194,.215,faceSpan*.79,-.66,.27]
+                    : [.315,1.152,.211,faceSpan*.95,-.38,.14],
   [.03,1.16,.1,fullSpan,0,.012],[.04,1.16,.08,fullSpan,Math.PI/2,.012],[.02,1.16,.08,fullSpan,Math.PI,.018],
   [.08,1.57,.14,2.23,.32,.025],null,
   [-.119,1.094,.255,faceSpan*.72,-.215,.103],
@@ -215,7 +216,7 @@ function setTime(time,move=true){
  const zoom=mobile()?1.35:1
  const keys=[
    [0,.01,2.125,.04,.424*zoom,.7,.12],[5,0,2.123,.02,.51*zoom,.084,-.018],
-   [7,.19,1.69,.16,1.66,.23,.15],[9.6,.426,1.22,.324,.49*zoom,-.57,.24],
+   [7,.19,1.69,.16,1.66,.23,.15],[9.6,.349,1.205,.209,.49*zoom,-.57,.24],
    // Widen around both fragments before following the emerging torso.
    [11.7,.206,1.682,.161,1.88,-.51,.138],[13.45,.056,1.88,.085,1.29,-.59,.1],
    [17,.08,1.218,.12,3.28,-.42,.044],
@@ -248,7 +249,7 @@ function selectView(i){
   U.build.value=1;U.age.value=0;seconds=duration;ui()
   diagram(1);look(0);if(section)panel(section)
   document.querySelector('#views [data-i="6"]').classList.add('active')
-  markers([[.1,2.14,.09],[.43,1.19,.38],[.1,1.33,.21]],['01','02','03'],j=>openStory(j===2?'model':'bronze'))
+  markers([[.1,2.14,.09],[.353,1.175,.265],[.1,1.33,.21]],['01','02','03'],j=>openStory(j===2?'model':'bronze'))
   return
  }
  if(U.build.value===0&&![1,2].includes(i)){setTime(duration,false);ui();if(section)panel(section)}

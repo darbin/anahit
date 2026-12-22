@@ -449,6 +449,8 @@ if __name__=='__main__':
     from registration import register
     groups,colour=register(combine(),headspace,quality,lid_anchors,(forelocks,lid_grids))
     if "--study" in sys.argv:sys.exit()
+    from drapery import fit_mantle
+    fit_mantle(groups,Q)
     if quality=="master":groups=[m for m in groups if not m[0].startswith('Inlay')]
     if os.path.isfile('tools/bake') and '--fast' not in sys.argv:
         import subprocess
