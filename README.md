@@ -118,7 +118,9 @@ Quick start: `npm ci && npm run build && npm run serve`, then open http://127.0.
 
 ## Contribute
 
-Anyone can propose a change. Fork the repository, make your change and open a pull request. Every pull request is checked automatically and reviewed by the maintainer. Once it's approved and merged, it goes live on [anahit.online](https://anahit.online) within minutes.
+Anyone can propose a change. **New to git?** Follow [Contribute with Claude or Codex](docs/contribute-with-ai.md): paste one prompt and your AI assistant does the git steps for you.
+
+Otherwise, fork the repository, make your change and open a pull request. Every pull request is checked automatically and reviewed by the maintainer. Once it's approved and merged, it goes live on [anahit.online](https://anahit.online) within minutes.
 
 - **Found a source or an error?** [Open an evidence issue](../../issues/new?template=evidence.yml)
 - **Have an idea?** [Suggest it](../../issues/new?template=idea.yml)

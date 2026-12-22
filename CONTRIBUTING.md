@@ -16,6 +16,8 @@ A better source, a sharper photograph, a corrected translation or a careful eye 
 
 If you're unsure, open an [issue](../../issues/new/choose) first and describe what you have in mind.
 
+**Never used git?** [Contribute with Claude or Codex](docs/contribute-with-ai.md). You describe the change in plain words, and your AI assistant follows [AGENTS.md](AGENTS.md) to make it and send it for review.
+
 ## Ground rules for evidence
 
 1. **Separate evidence from proposals.** Only the bronze head and left hand survive. Everything else is a proposal, and the site says so. Keep it that way.
@@ -54,7 +56,7 @@ npm run serve       # http://127.0.0.1:8000
 | Browser checks | `npm run test:viewer` | Needs Playwright Chromium: `npx playwright install chromium` |
 | Preview the Cloudflare build | `npm run stage && npx wrangler dev` | Serves `dist/` the way anahit.online does |
 
-The master mesh, about 150 MB, is larger than GitHub allows in a repository. Download it from the [releases](../../releases/latest) and place it at `master/Anahit.glb`.
+The master mesh, about 140 MB, is larger than GitHub allows in a repository. Download it from the [releases](../../releases/latest) and place it at `master/Anahit.glb`.
 
 ## Licensing of contributions
 

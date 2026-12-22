@@ -45,3 +45,7 @@ __pycache__/
 *.mp4
 /*-Social-Cover.jpg
 /*-Social-Post.txt
+
+# Personal assistant settings
+/.claude/settings.local.json
+/CLAUDE.local.md
