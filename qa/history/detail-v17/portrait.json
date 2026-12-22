@@ -1,0 +1,52 @@
+{
+  "face": {
+    "previous": 11.64,
+    "current": 11.428,
+    "pixels": 61171
+  },
+  "eyes": {
+    "previous": 10.814,
+    "current": 10.814,
+    "pixels": 15896
+  },
+  "cheeks": {
+    "previous": 10.429,
+    "current": 10.423,
+    "pixels": 14444
+  },
+  "mouth": {
+    "previous": 16.52,
+    "current": 14.109,
+    "pixels": 5772
+  },
+  "hair": {
+    "previous": 22.849,
+    "current": 22.849,
+    "pixels": 29590
+  },
+  "Low": {
+    "previous": 28.912,
+    "current": 29.011,
+    "pixels": 129244
+  },
+  "Turn": {
+    "previous": 25.97,
+    "current": 26.039,
+    "pixels": 132653
+  },
+  "Side": {
+    "previous": 33.269,
+    "current": 33.2,
+    "pixels": 82517
+  },
+  "Detail": {
+    "previous": 30.718,
+    "current": 30.746,
+    "pixels": 226212
+  },
+  "leftHandRMS": {
+    "previous": 7.651,
+    "current": 6.287,
+    "landmarks": 12
+  }
+}

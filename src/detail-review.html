@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anahit Project · Four details</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:clamp(16px,4vw,46px);max-width:1110px;background:#11110f;color:#ede4d6;font:16px/1.5 Georgia,serif}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:7px 14px;flex-wrap:wrap}
+header,figcaption{font:11px/1.6 system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#c6b598}
+a{color:#e1c18e;text-decoration:none}
+a:hover{text-decoration:underline}
+h1{font:normal clamp(2rem,5vw,3.3rem)/1.1 Georgia;margin:.65em 0 .46em}
+nav{justify-content:flex-start;border-bottom:1px solid #534539}
+button{cursor:pointer;padding:6px 0 9px;background:none;color:#b8ad9e;border:0;border-bottom:2px solid transparent;font:inherit}
+button[aria-pressed=true],button:hover{color:#ffe3b7;border-bottom-color:#dcb781}
+section{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:1rem}
+figure{margin:0;min-width:0}
+canvas{background:#191916;width:100%;aspect-ratio:1;display:block;margin-top:6px}
+footer{margin-top:13px;font:14px/1.6 system-ui;color:#bdb1a0}
+footer button{padding:3px 5px;color:#f0cf9e}
+#note{max-width:75ch;margin:14px 0}
+@media(max-width:600px){section{grid-template-columns:1fr}figure{position:relative}figcaption{position:absolute;bottom:6px;background:#121210cc;padding:5px 9px}nav{font-size:15px}canvas{margin-top:0}}
+</style>
+<header><span>Anahit Project</span><a href="https://www.facebook.com/RemDarbinyan/">by Rem Darbinyan</a></header>
+<h1>Four details in bronze</h1>
+<nav aria-label="Detail"></nav>
+<section>
+<figure><figcaption>Before · 17</figcaption><canvas width="498" height="498" aria-label="Previous cast"></canvas></figure>
+<figure><figcaption>Revised · 18</figcaption><canvas width="498" height="498" aria-label="Revised cast"></canvas></figure>
+</section>
+<footer><div><button id="prev" aria-label="Previous angle">←</button> <span id="view" aria-live="polite"></span> <button id="next" aria-label="Next angle">→</button></div> <a id="orbit">Open in 3D ↗</a></footer>
+<p id="note"></p>
+<script>
+const sheets=/*SHEETS*/
+const detail=[
+ ['Jaw and neck','neck',['Left side','Right side','From below','Three-quarter'],'The underside of the jaw turns into the neck. The small ringlets follow the new surface.'],
+ ['Lips','lips',['Left turn','Near front','Right turn','Profile'],'The upper lip has a fuller bow. The opening narrows toward each corner.'],
+ ['Right thumb','right',['Back of hand','Side','Palm','Tip','On the fold'],'The thumb starts closer to the wrist and turns toward the cloth. The proposed right hand follows the finger sizes of the fitted left hand.'],
+ ['Forehead curls','curls',['Left turn','Near front','Right turn','Profile'],'Both strands emerge from the centre part and end in a finer, curved tip.']
+]
+const $=s=>document.querySelector(s)
+const pages=sheets.map(row=>row.map(src=>Object.assign(new Image(),{src})))
+let active=0,index=0
+const buttons=detail.map(([name],i)=>{
+ const b=document.createElement('button')
+ b.textContent=name
+ b.onclick=()=>{active=i;index=[0,1,4,1][i];draw()}
+ $('nav').append(b)
+ return b
+})
+function draw(){
+ const [name,target,angles,caption]=detail[active]
+ index=(index+angles.length)%angles.length
+ const r=active===2?1:0
+ const tile=r?(index===4?6:index):[0,4,0,8][active]+index
+ document.querySelectorAll('canvas').forEach((c,j)=>{
+  const img=pages[j][r]
+  if(!img.naturalWidth)return
+  c.getContext('2d').drawImage(img,500*(tile%4),538*Math.floor(tile/4),498,498,0,0,498,498)
+  c.setAttribute('aria-label',[j?'Revised':'Previous',name,angles[index]].join(' · '))
+ })
+ $('#view').textContent=angles[index]+' · '+(index+1)+' / '+angles.length
+ $('#note').textContent=caption
+ $('#orbit').href='Anahit.html?inspect='+target
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===active))
+}
+$('#prev').onclick=()=>{index--;draw()}
+$('#next').onclick=()=>{index++;draw()}
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')$('#prev').click();if(e.key==='ArrowRight')$('#next').click()})
+Promise.all(pages.flat().map(img=>img.decode())).then(draw)
+</script>
+</html>

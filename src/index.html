@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10100f">
+<title>Anahit Project</title>
+<meta name="author" content="Rem Darbinyan">
+<meta name="description" content="Explore the bronze head and hand associated with Anahit, the Armenian goddess, and a proposed 3D reconstruction by Rem Darbinyan.">
+<link rel="icon" href="data:,">
+<style>/*STYLE*/</style>
+</head>
+<body class="cover">
+<div id="stage"><div id="halo"></div><canvas id="scene" aria-label="Anahit Project, interactive bronze sculpture" tabindex="0"></canvas><div id="haze"></div>
+<figure id="filmSitter" hidden>
+ <div><img id="filmBust" alt=""><img id="filmStanding" alt=""></div>
+ <figcaption data-t="An imagined sitter at Garni|Երևակայական բնորդը Գառնիում"></figcaption>
+</figure>
+<div id="filmTitle" hidden><small>Ա Ն Ա Հ Ի Տ</small><strong>Anahit Project</strong><span>by Rem Darbinyan</span></div><img id="trace" alt="" hidden><div id="marks"></div></div>
+<section id="load"><div>ԱՆԱՀԻՏ</div><progress max="100" value="4"></progress><small>Preparing the exhibition</small></section>
+<header>
+<div id="brand">
+<button id="home"><svg id="seal" viewBox="-24 -24 48 48" width="40" height="40" aria-hidden="true"></svg><span data-t="Anahit Project|«Անահիտ» նախագիծ"></span></button>
+<!--BYLINE-->
+</div>
+<nav>
+<button id="exploreTop"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M12 1.8 21 7v10l-9 5.2L3 17V7zM3 7l9 5.2L21 7M12 12.2v10"/></svg><span data-t="Explore in 3D|Դիտել 3D"></span></button>
+<button id="navToggle" aria-controls="chapters" aria-expanded="false" data-t-label="Menu|Ցանկ"><svg width="22" height="20" viewBox="0 0 22 20" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M1 5h20M1 10h20M1 15h20"/></svg></button>
+<div id="chapters"><button id="sitter" data-t="The sitter|Բնորդը"></button><button id="notes" aria-haspopup="dialog" data-t="Anahit’s story|Անահիտը"></button><button id="method" data-t="Making of|Ստեղծումը"></button></div>
+<i></i><button id="language"><span class="en">EN</span><em>/</em><span class="hy">ՀՅ</span></button><button class="icon" id="fullscreen"></button></nav>
+</header>
+<main>
+<div class="eyebrow"><b></b>ԱՆԱՀԻՏ<b></b></div>
+<h1>ANAHIT<span>Project</span></h1>
+<h2 data-t="A bronze reconstruction|Բրոնզե արձանի վերակազմություն"></h2>
+<!--CREATOR-->
+<p class="introduction"><span data-t="Anahit was the Armenian goddess of fertility and healing. A bronze head and left hand survive from a statue that may have depicted her.|Անահիտը հայոց պտղաբերության և բժշկության աստվածուհին էր։ Նրան վերագրվող բրոնզե արձանից պահպանվել են գլուխն ու ձախ ձեռքը։"></span> <button id="storyLink" aria-haspopup="dialog" data-t="Read the story →|Կարդալ պատմությունը →"></button></p>
+<div class="calls"><button id="begin"><span class="ring"><svg width="15" height="16" viewBox="0 0 15 16"><path fill="currentColor" d="M2 1L14 8 2 15Z"/></svg></span><span data-t="Begin reconstruction|Սկսել վերակազմությունը"></span></button><button id="explore"><span data-t="Explore in 3D|Դիտել 3D"></span> ↗</button></div>
+</main>
+<footer>
+<div id="drag"><svg width="31" height="24" viewBox="0 0 32 24" fill="none" stroke="currentColor"><path d="M11 17C4 16 1 14 1 11C1 3 31 3 31 11C31 15 24 17 16 17M20 13L16 17 20 21"/><circle cx="16" cy="10" r="1.3"/></svg><span data-t="Drag to rotate|Պտտեք՝ քաշելով"></span></div>
+<div id="fragment"><button id="prev" class="round">←</button><span id="caption"></span><button id="next" class="round">→</button></div>
+</footer>
+<section id="viewer"><div id="chapter"></div>
+<div id="tools"><button id="settings" class="icon"></button><button id="spin" class="icon"></button><button id="reset" class="icon"></button><button id="zoomIn" class="icon"></button><button id="zoomOut" class="icon"></button></div>
+<div id="dock">
+<div id="views"></div>
+<div class="legend" hidden><span data-t="Surviving region|Պահպանված մաս"></span><span data-t="Inferred repair|Ենթադրվող լրացում"></span><span data-t="Artistic proposal|Գեղարվեստական վարկած"></span></div>
+<div id="history"><span data-t="Fragments|Բեկորներ"></span><button id="ageTitle" data-t="Reconstruction|Վերակազմություն"></button><span data-t="Proposal|Վարկած"></span></div>
+<div class="track"><button id="play" class="icon"></button><input id="time" type="range" min="0" max="38" step=".01" value="38"><output id="clock">0:38</output><button id="skip" data-t="Skip →|Բաց թողնել →"></button></div></div>
+</section>
+<aside hidden id="panel" aria-labelledby="panelTitle"><div id="panelHead"><h3 id="panelTitle" data-t="Light &amp; surface|Լույս և մակերես"></h3><button id="close" class="round" aria-label="Close">×</button></div><div id="content"></div></aside>
+<article hidden id="making"><div id="steps"></div><div class="turn"><button id="back" class="round">←</button><button id="forward"></button></div></article>
+<button id="showUI" class="round">×</button><div id="curtain"></div>
+<dialog id="story" aria-labelledby="storyTitle">
+ <div id="storyLayout">
+  <figure id="storyPlate"><img id="storyPhoto" alt="" hidden><figcaption id="storyCaption"></figcaption></figure>
+  <div id="storyReader">
+   <div id="storyNav" role="group" data-t-label="Chapters|Բաժիններ"></div>
+   <div id="storyText">
+    <h3 id="storyTitle" tabindex="-1"></h3>
+    <div id="storyCopy"></div>
+    <div id="storyActions"></div>
+    <div class="storyCredits"><small data-t="Further reading|Աղբյուրներ"></small><div id="storyLinks"></div></div>
+   </div>
+   <div id="storyFoot"><button id="storyPrev" class="round" data-t-label="Previous chapter|Նախորդ բաժինը">←</button><span id="storyPage"></span><button id="storyNext"></button></div>
+  </div>
+  <button class="round" id="storyClose" data-t-label="Close|Փակել">×</button>
+ </div>
+</dialog>
+<dialog id="portraits" aria-labelledby="sitterTitle">
+ <div id="portraitLayout">
+ <div id="portraitFrame"><img id="portraitImage" alt=""></div>
+ <section id="portraitText">
+ <small data-t="Anahit Project　/　Garni|«Անահիտ» նախագիծ　/　Գառնի"></small>
+ <h3 id="sitterTitle" data-t="An imagined sitter|Երևակայական բնորդը"></h3>
+ <p data-t="Who might have stood before the sculptor? These two imagined portraits borrow the waves of hair, the paired curls and the sweep of the cloth from the bronze study.|Ո՞վ կարող էր կանգնած լինել քանդակագործի առջև։ Այս երկու երևակայական դիմանկարներում ալիքավոր մազերը, զույգ գանգուրներն ու կտորի ծալքերը վերցված են բրոնզե քանդակի ուսումնասիրությունից։"></p>
+ <div id="portraitModes"><button id="bust" data-t="Portrait|Դիմանկար"></button><button id="standing" data-t="Full figure|Ամբողջ հասակով"></button></div>
+ <p class="disclosure" data-t="AI-generated interpretation. The sitter’s identity, clothing and connection to Garni are unknown.|Արհեստական բանականությամբ ստեղծված մեկնաբանություն։ Բնորդի ինքնությունը, հագուստն ու կապը Գառնիի հետ անհայտ են։"></p>
+ <button id="atGarni" data-t="View the bronze at Garni ↗|Դիտել արձանը Գառնիում ↗"></button>
+ </section></div>
+ <button class="round" id="dismissPortrait" aria-label="Close">×</button>
+</dialog>
+<noscript>This exhibition requires JavaScript. <a href="./assets/anahit.glb">Download the sculpture</a></noscript>
+<!--SCRIPT-->
+</body></html>

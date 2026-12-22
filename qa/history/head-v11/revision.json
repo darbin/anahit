@@ -1,0 +1,27 @@
+{
+  "face": {
+    "pixels": 61171,
+    "previous": 17.481,
+    "current": 13.548
+  },
+  "eyes": {
+    "pixels": 15896,
+    "previous": 17.78,
+    "current": 13.304
+  },
+  "cheeks": {
+    "pixels": 14444,
+    "previous": 12.189,
+    "current": 10.789
+  },
+  "mouth": {
+    "pixels": 5772,
+    "previous": 25.06,
+    "current": 22.756
+  },
+  "hair": {
+    "pixels": 29590,
+    "previous": 41.399,
+    "current": 37.602
+  }
+}

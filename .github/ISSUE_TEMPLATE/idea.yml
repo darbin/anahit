@@ -1,0 +1,16 @@
+name: Idea
+description: Suggest an improvement to the reconstruction or the website
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: What would you like to see, and why?
+    validations:
+      required: true
+  - type: textarea
+    id: help
+    attributes:
+      label: Can you help build it?
+      description: Optional. Skills, time or material you could contribute.

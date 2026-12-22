@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anahit Project · Face study</title>
+<meta name="author" content="Rem Darbinyan">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#eee7d9;--muted:#b5b1a6;--line:#393832;--gold:#e8c893}
+body{background:#141513;color:var(--ink);font:14px/1.52 -apple-system,BlinkMacSystemFont,Arial,sans-serif;margin:0 auto;padding:0 20px 60px;max-width:1010px}
+header,nav,.row,.actions,.choice{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:19px 0;border-bottom:1px solid var(--line)}
+small,figcaption,header span{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+header span{color:var(--gold);letter-spacing:.26em}
+.byline{display:flex;align-items:baseline;gap:.38em;font-size:13px;margin-top:3px}
+.byline span{font:inherit;letter-spacing:0;text-transform:none;color:var(--muted)}
+.byline a{color:var(--ink);font-weight:500}
+a{color:var(--gold);text-decoration-thickness:1px;text-underline-offset:4px}
+nav{padding:19px 0}
+h1,h2,h3{font:normal 38px/1.1 Georgia,serif;letter-spacing:-.024em;margin:0}
+h2{font-size:32px}h3{font-size:20px;margin:12px 0}
+button{background:none;color:var(--muted);font:inherit;cursor:pointer;border:0;padding:8px 13px;border-radius:4px}
+button:hover{color:var(--ink);background:#383831}
+button[aria-pressed=true]{background:#e4c896;color:#171713}
+.choice{border:1px solid var(--line);padding:3px;border-radius:7px;gap:2px}
+.pair,.angles{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#views{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 17px}
+#views button{border:1px solid var(--line);padding:6px 11px;display:flex;align-items:center;gap:9px}
+#views img{width:30px;height:33px;object-fit:cover;border-radius:2px}
+#source,#model{background:#111}
+#extra{color:var(--gold)}
+#regions{display:flex;flex-wrap:wrap;gap:15px 30px;padding-bottom:20px}
+#regions strong{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+figure{margin:0;min-width:0}
+figcaption{padding-bottom:9px}
+canvas{width:100%;height:auto;display:block;cursor:crosshair;background:#070706;touch-action:pan-y;outline-offset:3px}
+.row{margin:14px 0;color:var(--muted)}
+label{display:flex;align-items:center;gap:9px}
+input{accent-color:var(--gold);margin:0}
+input[type=range]{width:136px}
+#read{font:13px/1.6 ui-monospace,monospace;color:var(--gold);min-height:21px}
+p{color:var(--muted);max-width:82ch;margin:12px 0}
+strong{color:var(--ink);font-weight:500}
+section{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.angles{grid-template-columns:repeat(5,1fr);gap:16px;margin:22px 0}
+.angles img{width:100%;display:block}
+.angles p{font-size:13px}
+#legend{background:linear-gradient(to right,#101718,#247978,#e3b155,#fff7dd);height:7px;margin-top:8px}
+[hidden]{display:none}
+@media(max-width:750px){.pair{gap:8px}#views button{padding:4px 7px;gap:6px}#views img{width:22px;height:24px}.angles{grid-template-columns:1fr 1fr}h1{font-size:30px}body{padding:0 12px 40px}nav{padding:14px 0}button{padding:8px;font-size:13px}figcaption{font-size:10px;letter-spacing:.05em}.choice{gap:0}.row{gap:9px}#read{font-size:12px}}
+#gesture img{width:100%;display:block}
+#gesture .choice,.study-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0}
+.study-links{font-size:14px}
+.cuts>div{display:grid;grid-template-columns:repeat(3,1fr);gap:2%}
+.cuts canvas{cursor:default}
+.cuts figure{background:#111}
+.cuts figcaption{padding:9px}
+.cuts h3{margin:26px 0 10px}
+#gesture button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+section{scroll-margin-top:20px}
+@media(max-width:550px){.cuts figcaption{font-size:9px;padding:6px;letter-spacing:0}}
+</style>
+<header><div><span>Anahit Project</span><!--BYLINE--></div><div class="actions"><a id="language"></a><a id="open" data-t="Explore in 3D ↗|Դիտել 3D ↗"></a></div></header>
+<nav><h1 data-t="Face study|Դեմքի թեստ"></h1>
+<div class="choice">
+<button id="Sculpt" data-t="Fitted|Հետո"></button>
+<button id="Previous" data-t="Previous version|Նախորդ տարբերակ"></button>
+<button id="FaceStudy" data-t="Eye study|Աչքերի ուսումնասիրություն"></button>
+<button id="Earlier" data-t="Earlier study|Վաղ տարբերակ"></button>
+<button id="Before" data-t="Landmarks only|Միայն հենակետեր"></button>
+<button id="Diff" data-t="Difference|Տարբերություն"></button>
+<button id="Split" data-t="Wipe|Սահեցնել"></button>
+</div></nav>
+<div id="views"></div>
+<div class="study-links"><a href="#mouth" data-t="Lips ↓|Շուրթերը ↓"></a><a href="#profile" data-t="Nose ↓|Քիթը ↓"></a><a href="#hair" data-t="Hair and neck ↓|Մազերն ու պարանոցը ↓"></a><a href="#detail" data-t="Eyes ↓|Աչքերը ↓"></a><a href="#gesture" data-t="Hands and figure ↓|Ձեռքերն ու մարմինը ↓"></a></div>
+<div class="pair">
+<figure><figcaption data-t="01　Photograph|01　Լուսանկար"></figcaption><canvas id="source" width="473" height="600" tabindex="0"></canvas></figure>
+<figure><figcaption id="caption"></figcaption><canvas id="model" width="473" height="600" tabindex="0"></canvas>
+<div id="key" hidden><div id="legend"></div><div class="row"><small>0</small><small>32</small><small>64</small><small>96+</small></div></div></figure>
+</div>
+<div class="row">
+<label><input type="checkbox" id="colour"><span data-t="Photo in colour|Գունավոր լուսանկար"></span></label>
+<label id="slide" hidden><span data-t="Split|Սահման"></span><input type="range" min="0" max="473" value="210" id="wipe"></label>
+<span id="read"></span>
+</div>
+<p data-t="Point at either image or use the arrow keys to compare the same pixel. The values show brightness from 0 to 255.|Սլաքով ընտրեք կետ կամ օգտագործեք ստեղնաշարի սլաքները՝ նույն պիքսելը համեմատելու համար։ Պայծառությունը նշվում է 0-ից 255 սանդղակով։"></p>
+<section>
+<h2 id="score"></h2>
+<p id="measure"></p><p id="extra"></p>
+<p data-t="Landmarks only shows this version after point alignment. Fitted adds profile traces, eyelid outlines and depth adjustments. Each pair shares one camera and light estimate. Both renders omit the bronze finish. Difference shows the face and hair regions. Brighter colours mark larger brightness errors. These photos guided the fit, so the scores measure agreement with the references.|«Միայն հենակետեր» ցույց է տալիս այս տարբերակը հենակետերի համադրումից հետո։ «Հետո» ներառում է կիսադեմի, կոպերի և խորության ճշտումները։ Երկու պատկերներն էլ ունեն նույն տեսախցիկն ու լուսավորությունը՝ առանց բրոնզե ծածկույթի։ «Տարբերություն» բաժնում բաց գույները ցույց են տալիս դեմքի և մազերի պայծառության մեծ շեղումները։ Նույն լուսանկարներն օգտագործվել են նաև հարմարեցման համար։"></p>
+<div id="history" hidden>
+<h3 data-t="Earlier study and current fit|Վաղ և ընթացիկ տարբերակները"></h3>
+<p data-t="These values compare the two saved front renders with the same photograph. Each number is a mean absolute brightness error in a fixed region. Lower is closer.|Երկու պահպանված պատկերները համեմատվում են նույն լուսանկարի հետ։ Նշվում է պայծառության միջին բացարձակ շեղումը նույն հատվածում։ Փոքր արժեքը ցույց է տալիս ավելի մեծ նմանություն։"></p>
+<div id="regions"></div>
+</div>
+<div id="credit"></div>
+</section>
+<section id="mouth">
+<h2 data-t="The lips|Շուրթերը"></h2>
+<p data-t="Look at the shallow dip in the upper lip, the narrow opening and the way the lower lip meets the chin. The two casts share a camera and light.|Ուշադրություն դարձրեք վերին շուրթի կորությանը, բերանի նեղ բացվածքին և ստորին շուրթի անցմանը դեպի կզակ։ Երկու մոդելները ներկայացված են նույն դիտանկյունով և լուսավորությամբ։"></p>
+<div class="study-links"><a data-orbit="lips" data-t="Lips in 3D ↗|Շուրթերը 3D ↗"></a><a data-orbit="eyes" data-t="Imagined eye inlays ↗|Աչքերի ենթադրյալ ներդիրները ↗"></a></div>
+<div class="cuts" id="mouthcuts"></div>
+</section>
+<section id="profile">
+<h2 data-t="The nose in profile|Քիթը կողքից"></h2>
+<p data-t="Follow the bridge down from the brow to the turn of the tip. Both models share the same camera and light in each row. The front view shows how the change in depth affects the shadows.|Հետևեք քթարմատից մինչև քթի ծայրը ձգվող գծին։ Ամեն շարքում երկու մոդելները ներկայացված են նույն դիտանկյունով և լուսավորությամբ։ Դիմացի տեսքում երևում է, թե ինչպես է խորության փոփոխությունն ազդում ստվերների վրա։"></p>
+<div class="study-links"><a data-orbit="nose" data-t="Profile in 3D ↗|Կիսադեմը 3D ↗"></a></div>
+<div class="cuts" id="profilecuts"></div>
+</section>
+<section id="hair">
+<h2 data-t="Hair and neck|Մազերն ու պարանոցը"></h2>
+<p data-t="Both models use the same camera and lighting in each row. The two tips curve in different directions. Below the ear the lock turns twice before it narrows into the neck. The crown and broken edges are estimates.|Յուրաքանչյուր շարքում երկու մոդելներն ունեն նույն դիտանկյունն ու լուսավորությունը։ Երկու գանգուրների ծայրերը տարբեր ուղղություններով են թեքվում։ Ականջի տակ մազափունջը երկու անգամ ոլորվում է՝ նեղանալով պարանոցի վրա։ Գագաթը և կոտրված եզրերը մոտավոր են։"></p>
+<div class="study-links" id="closeups"></div>
+<div class="cuts" id="haircuts"></div>
+</section>
+<section id="detail">
+<h2 data-t="Eyes|Աչքեր"></h2>
+<p data-t="The left and right labels follow the photograph. Each row uses the same crop and the same scale. Scores give the average brightness difference from the photo, from 0 to 255.|Ձախն ու աջը նշված են ըստ լուսանկարի։ Յուրաքանչյուր տողում պատկերի նույն հատվածն է նույն մասշտաբով։ Թվերը ցույց են տալիս պայծառության միջին շեղումը լուսանկարից՝ 0-ից 255։"></p>
+<div id="cuts" class="cuts"></div>
+</section>
+<section id="gesture">
+<h2 data-t="Gesture and drapery|Ձեռքի դիրքն ու ծալքերը"></h2>
+<p data-t="The head and left hand survive. A fold of cloth remains in the grip. The figure may have held the cloth beside her. This study imagines her wearing a long dress and mantle. The right hand, feet and stance are conjectural.|Պահպանվել են գլուխն ու ձախ ձեռքը՝ մատների մեջ սեղմված կտորի ծալքով։ Հնարավոր է՝ նա կտորը կողքին էր պահում։ Այստեղ նա երկար խիտոն ու թիկնոց է կրում։ Աջ ձեռքը, ոտքերն ու կեցվածքը ենթադրական են։"></p>
+<div class="study-links"><a data-orbit="left" data-t="Left hand in 3D ↗|Ձախ ձեռքը 3D ↗"></a><a data-orbit="right" data-t="Right hand in 3D ↗|Աջ ձեռքը 3D ↗"></a><a data-orbit="toes" data-t="Feet in 3D ↗|Ոտքերը 3D ↗"></a></div>
+<div class="study-links"><a data-orbit="sitter" data-t="An imagined sitter ↗|Երևակայական բնորդը ↗"></a><a data-orbit="garni" data-t="Garni Temple ↗|Գառնիի տաճար ↗"></a><a data-orbit="portico" data-t="Garni portico ↗|Գառնիի սյունասրահ ↗"></a></div>
+<div class="choice" id="pose"></div>
+<div class="pair">
+<figure><figcaption id="poseBefore" data-t="Previous version|Նախորդ տարբերակ"></figcaption><img id="prior" alt=""></figure>
+<figure><figcaption data-t="Current version|Նոր տարբերակ"></figcaption><img id="latest" alt=""></figure>
+</div>
+<div class="row"><span id="explain"></span><a id="inspect" data-t="Open in 3D ↗|Դիտել 3D ↗"></a></div>
+</section>
+<section>
+<h2 data-t="The head from five more angles|Գլուխը ևս հինգ դիտանկյունից"></h2>
+<p data-t="These clay renders show the reconstructed scalp and neck. The museum photographs guided the fit through selected points. The errors below are measured in screen pixels at each photo’s own scale. Lighting, missing bronze and the depth of hidden surfaces remain uncertain.|Կավե պատկերներում ցուցադրված են վերականգնված գլխագագաթն ու պարանոցը։ Թանգարանի լուսանկարներից ընտրվել են հենակետեր։ Շեղումները նշված են էկրանի պիքսելներով՝ ամեն լուսանկարի սեփական մասշտաբով։ Լույսը, բրոնզի բացակայող հատվածները և չերևացող մակերեսների խորությունը մնում են անորոշ։"></p>
+<div class="angles" id="angles"></div>
+</section>
+<script>
+const {plates,fits,viewer,metrics,photos,revision,focus,details}=/*DATA*/
+const $=id=>document.getElementById(id)
+const hy=new URLSearchParams(location.search).get('lang')==='hy'
+const t=s=>s.split('|')[+hy]
+document.documentElement.lang=hy?'hy':'en'
+for(const el of document.querySelectorAll('[data-t]'))el.textContent=t(el.dataset.t)
+$('language').href=hy?'?lang=en':'?lang=hy'
+$('language').textContent=t('Հայերեն|English')
+$('open').href=viewer+'?inspect=figure'+(hy?'&lang=hy':'')
+const processLink=viewer+'?process'+(hy?'&lang=hy':'')
+const params=new URLSearchParams(location.search)
+let active=Object.hasOwn(photos,params.get('view'))?params.get('view'):'Prins'
+const buttons={}
+for(const [id,p] of Object.entries(photos)){
+ const tab=buttons[id]=document.createElement('button')
+ tab.innerHTML='<img alt="" src="'+plates[id].photo+'">'+t(p.title)
+ tab.onclick=()=>loadView(id)
+ $('views').append(tab)
+}
+for(const [id,name,image] of [['MuseumFront','Front|Դիմացից',483561001],['MuseumOblique','Three-quarter|Երեք քառորդ',384321001],['MuseumProfile','Left-facing|Դեպի ձախ',1613277629],['MuseumReverse','Right-facing|Դեպի աջ',1613277630],['MuseumAbove','Above|Վերևից',371548001]]){
+ const a=document.createElement('article'),r=fits[id]
+ a.innerHTML='<a href="'+processLink+'&view='+id+'"><img alt="'+t(name)+'" src="'+plates[id]+'"><h3>'+t(name)+' ↗</h3></a><p>'+r.fit.length+t(' points · | կետ · ')+r.afterRMS.toFixed(1)+' px RMS</p><a target="_blank" rel="noopener" href="https://www.britishmuseum.org/collection/object/G_1873-0820-1?selectedImageId='+image+'">'+t('Museum photo ↗|Թանգարանի նկարը ↗')+'</a>'
+ $('angles').append(a)
+}
+let w=473,h=600,images={},samples={},serial=0
+const left=$('source').getContext('2d'),right=$('model').getContext('2d')
+const names={Sculpt:'Untextured model|Մոդելն առանց նյութի',Previous:'Previous version|Նախորդ տարբերակ',FaceStudy:'Eye study|Աչքերի ուսումնասիրություն',Earlier:'Earlier study|Վաղ տարբերակ',Before:'Before refinement|Մինչև ճշգրտումը',Diff:'Absolute error|Բացարձակ շեղում',Split:'Photo / Model|Նկար / Մոդել'}
+let mode='Sculpt',cursor=null
+function draw(){
+ if(!images.Diff)return
+ const photo=images[$('colour').checked?'photo':'Target']
+ left.drawImage(photo,0,0)
+ right.drawImage(images[mode==='Split'?'Sculpt':mode],0,0)
+ if(mode==='Split'){
+  const u=+$('wipe').value
+  if(u)right.drawImage(photo,0,0,u,h,0,0,u,h)
+  right.fillStyle='#efce92';right.fillRect(u,0,1,h)
+ }
+ if(!cursor){
+  $('read').textContent=w+' × '+h+'　·　'+(['Previous','FaceStudy','Earlier','Before'].includes(mode)?t(names[mode]):fits[active].afterRMS.toFixed(2)+' px RMS　·　'+fits[active].observed.length+t(' points| կետ'))
+  return
+ }
+ const [x,y]=cursor,k=(y*w+x)*4,a=samples.Target[k],b=samples[['Previous','FaceStudy','Earlier','Before'].includes(mode)?mode:'Sculpt'][k]
+ $('read').textContent='('+x+', '+y+')　'+a+' → '+b+'　|Δ| '+Math.abs(a-b)+(samples.Mask[k]?t(' · face| · դեմք'):samples.Hair[k]?t(' · hair| · մազեր'):t(' · outside mask| · սահմաններից դուրս'))
+ for(const ctx of [left,right]){
+  ctx.beginPath()
+  ctx.arc(x+.5,y+.5,10,0,Math.PI*2)
+  for(const i of [-1,1]){
+   ctx.moveTo(x+.5+i*4,y+.5);ctx.lineTo(x+.5+i*19,y+.5)
+   ctx.moveTo(x+.5,y+.5+i*4);ctx.lineTo(x+.5,y+.5+i*19)
+  }
+  ctx.strokeStyle='#151410';ctx.lineWidth=3;ctx.stroke()
+  ctx.strokeStyle='#ffd788';ctx.lineWidth=1;ctx.stroke()
+ }
+}
+function select(value){
+ mode=value
+ for(const id in names)$(id).setAttribute('aria-pressed',String(id===mode))
+ $('caption').textContent='02　'+t(names[mode])
+ $('model').setAttribute('aria-label',t(names[mode]))
+ $('slide').hidden=mode!=='Split';$('key').hidden=mode!=='Diff'
+ draw()
+}
+async function loadView(key){
+ const sequence=++serial
+ const photoset=plates[key],next={}
+ for(const id in buttons)buttons[id].setAttribute('aria-pressed',String(id===key))
+ await Promise.all(Object.entries(photoset).map(async([id,url])=>{
+  const img=new Image();img.src=url;await img.decode()
+  next[id]=img
+ }))
+ if(sequence!==serial)return
+ const p=photos[key],score=key==='Prins'?metrics:metrics.views[key]
+ $('Earlier').hidden=$('history').hidden=key!=='Prins'
+ if(mode==='Earlier'&&key!=='Prins')mode='Sculpt'
+ active=key
+ images=next;samples={};cursor=null
+ const split=$('wipe').value/w
+ w=images.Target.naturalWidth;h=images.Target.naturalHeight
+ for(const canvas of [$('source'),$('model')]){
+  canvas.width=w;canvas.height=h
+ }
+ $('wipe').max=w;$('wipe').value=Math.round(w*split)
+ $('language').href=(hy?'?lang=en':'?lang=hy')+'&view='+key
+ $('score').textContent=score.before.mae.toFixed(2)+' → '+score.after.mae.toFixed(2)+t(' mean face brightness error| դեմքի պայծառության միջին շեղում')
+ $('measure').textContent=score.pixels.toLocaleString('en')+t(' facial pixels compared. The share within 10 levels of the photograph changed from | պիքսել համեմատվել է։ Մինչև 10 միավոր շեղումով պիքսելների բաժինը փոխվել է ')+(score.before.within10*100).toFixed(1)+t('% to |%-ից մինչև ')+(score.after.within10*100).toFixed(1)+'%.'
+ $('extra').textContent=t('Hair region · |Մազեր · ')+score.hair.pixels.toLocaleString('en')+t(' pixels · | պիքսել · ')+score.hair.mae.toFixed(2)+t(' mean brightness error| պայծառության միջին շեղում')+(key==='Prins'?'　/　'+(100*score.socketIoU.after).toFixed(1)+t('% overlap with traced eye openings (intersection over union)|% համընկնում աչքերի գծված բացվածքների հետ'):'')
+ $('credit').innerHTML='<a href="'+p.source+'" target="_blank" rel="noopener">'+p.credit+' ↗</a> · '+w+' × '+h+(key==='Prins'?'':' · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">'+t('Resized and converted to grayscale|Փոքրացված և մոխրագույնի վերածված')+' ↗</a>')
+
+ const tmp=document.createElement('canvas');tmp.width=w;tmp.height=h
+ const ctx=tmp.getContext('2d',{willReadFrequently:true})
+ for(const [id,im] of Object.entries(images)){
+  ctx.drawImage(im,0,0);samples[id]=ctx.getImageData(0,0,w,h).data
+ }
+ const diff=ctx.createImageData(w,h),ramp=[[16,23,24],[36,121,120],[227,177,85],[255,247,221]]
+ for(let i=0;i<diff.data.length;i+=4){
+  const d=Math.min(3,Math.abs(samples.Target[i]-samples.Sculpt[i])/32),n=Math.min(2,Math.floor(d))
+  for(let c=0;c<3;c++)diff.data[i+c]=(samples.Mask[i]||samples.Hair[i])?ramp[n][c]+(d-n)*(ramp[n+1][c]-ramp[n][c]):samples.Sculpt[i]*.24
+  diff.data[i+3]=255
+ }
+ ctx.putImageData(diff,0,0);images.Diff=tmp
+ for(const id in names)$(id).onclick=()=>select(id)
+ $('source').setAttribute('aria-label',t('Photograph|Լուսանկար'))
+ for(const canvas of [$('source'),$('model')]){
+  function point(x,y){
+   cursor=[Math.max(0,Math.min(w-1,Math.floor(x))),Math.max(0,Math.min(h-1,Math.floor(y)))]
+   draw()
+  }
+  canvas.onpointermove=canvas.onpointerdown=e=>{
+   const r=canvas.getBoundingClientRect()
+   point((e.clientX-r.left)*w/r.width,(e.clientY-r.top)*h/r.height)
+  }
+  canvas.onpointerleave=e=>{if(e.pointerType==='mouse'){cursor=null;draw()}}
+  canvas.onkeydown=e=>{
+   const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
+   if(!d)return
+   e.preventDefault()
+   const [x,y]=cursor||[w/2,h/2]
+   point(x+d[0],y+d[1])
+  }
+ }
+ $('wipe').oninput=$('colour').onchange=draw
+ select(mode)
+}
+for(const [id,label] of Object.entries({eyes:'Eyes|Աչքեր',cheeks:'Cheeks|Այտեր',mouth:'Mouth|Բերան',hair:'Hair|Մազեր',face:'Face|Դեմք'})){
+ const r=revision[id],cell=document.createElement('div')
+ cell.innerHTML='<small>'+t(label)+'</small><strong>'+r.previous.toFixed(2)+' → '+r.current.toFixed(2)+'</strong>'
+ $('regions').append(cell)
+}
+for(const [key,label] of [['curls','Forehead in 3D|Ճակատը 3D'],['hair','Hair in 3D|Մազերը 3D'],['neck','Neck in 3D|Պարանոցը 3D']]){
+ const link=document.createElement('a')
+ link.href=viewer+'?inspect='+key+(hy?'&lang=hy':'')
+ link.textContent=t(label)+' ↗'
+ $('closeups').append(link)
+}
+function compareCrop(container,view,label,box,history='Previous'){
+ const title=document.createElement('h3'),row=document.createElement('div')
+ title.textContent=label
+ $(container).append(title,row)
+ const then=history==='Previous'?'Previous|Նախորդ':['HairStudy','ProfileStudy'].includes(history)?'Earlier|Ավելի վաղ':'Eye study|Աչքերի ուսումնասիրություն'
+ for(const [key,text] of [['Target','Photo|Նկար'],[history,then],['Sculpt','Current|Նոր']]){
+  const f=document.createElement('figure'),c=document.createElement('canvas'),cap=document.createElement('figcaption')
+  const [x,y,w,h]=box
+  const scale=Math.ceil(400/w)
+  c.width=w*scale;c.height=h*scale
+  cap.textContent=t(text)
+  f.append(c,cap);row.append(f)
+  const img=new Image()
+  img.onload=()=>c.getContext('2d').drawImage(img,x,y,w,h,0,0,c.width,c.height)
+  img.src=plates[view][key==='Sculpt'?({haircuts:'Fixed',profilecuts:'ProfileFit'}[container]||key):key]
+ }
+}
+for(const link of document.querySelectorAll('[data-orbit]'))link.href=viewer+'?inspect='+link.dataset.orbit+(hy?'&lang=hy':'')
+compareCrop('mouthcuts','Prins',t('Front|Դիմացից'),[146,318,120,83])
+compareCrop('profilecuts','Side',t('Bridge and tip|Քթամեջքն ու ծայրը'),[22,188,252,290],'ProfileStudy')
+compareCrop('profilecuts','Prins',t('Front|Դիմացից'),[108,182,196,194],'ProfileStudy')
+for(const [view,label,box] of [
+ ['Prins','Two forehead curls|Ճակատի երկու գանգուրները',focus.curls.box],
+ ['Prins','Parting and waves|Բաժուկն ու ալիքները',[18,10,430,236]],
+ ['Side','Temple and ear|Քունքն ու ականջը',[141,35,448,454]],
+ ['Side','Neck in profile|Պարանոցը կողքից',[136,442,390,304]],
+ ['Turn','Below the ear|Ականջի տակ',[338,527,166,270]]
+]) compareCrop('haircuts',view,t(label),box,'HairStudy')
+for(const [id,label] of Object.entries({left:'Left eye in photo|Լուսանկարի ձախ աչքը',right:'Right eye in photo|Լուսանկարի աջ աչքը'})){
+ const r=focus[id]
+ compareCrop('cuts','Prins',t(label)+'　·　'+r.previous.toFixed(2)+' → '+r.current.toFixed(2),r.box,'FaceStudy')
+}
+for(const [id,key,name] of [
+ ['RightHand','right','Right hand|Աջ ձեռք'],
+ ['RightProfile','profile','Fingers in profile|Մատները կողքից'],
+ ['RestingHand','right','Bronze hand|Բրոնզե ձեռքը'],
+ ['Step','toes','Feet|Ոտնաթաթերը'],
+ ['Legs','legs','Legs|Ոտքեր'],
+ ['Front','front','Full figure|Կերպարը'],
+ ['Back','back','Rear|Հետևից'],
+ ['LeftHand','left','Left hand|Ձախ ձեռք'],
+ ['MuseumHand','palm','Palm|Ափ']
+]){
+ const b=document.createElement('button')
+ b.textContent=t(name);$('pose').append(b)
+ b.onclick=()=>{
+  for(const btn of $('pose').children)btn.setAttribute('aria-pressed',String(btn===b))
+  $('prior').src=details[id][0];$('latest').src=details[id][1]
+  $('poseBefore').textContent=t(['toes','legs'].includes(key)?'Earlier study|Վաղ տարբերակ':'Previous version|Նախորդ տարբերակ')
+  $('prior').alt=b.textContent+' · '+$('poseBefore').textContent
+  $('latest').alt=b.textContent+' · '+t('Current|Նոր')
+  $('inspect').href=viewer+(key==='palm'?'?process&view=MuseumHand':'?inspect='+key)+(hy?'&lang=hy':'')
+  $('explain').textContent=key==='palm'?fits.MuseumHand.fit.length+t(' landmarks · | հենակետ · ')+fits.MuseumHand.afterRMS.toFixed(2)+' px RMS':b.textContent
+ }
+}
+$('pose').firstChild.click()
+loadView(active).catch(e=>{$('read').textContent=e.message})
+</script></html>

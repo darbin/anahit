@@ -1,0 +1,23 @@
+name: Evidence or correction
+description: A source, a measurement or a correction about the bronze, its history or the reconstruction
+labels: [evidence]
+body:
+  - type: textarea
+    id: claim
+    attributes:
+      label: What should change?
+      description: Quote or describe the current text, model region or measurement, and what it should say or look like.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Museum record, publication, archive or photograph (with its licence). Page numbers help.
+    validations:
+      required: true
+  - type: dropdown
+    id: region
+    attributes:
+      label: Area
+      options: [Head and face, Hair, Eyes and lips, Left hand and cloth, Right hand, Body, pose and dress, History and provenance, Anahit and religion, Translation (Armenian / English), Other]

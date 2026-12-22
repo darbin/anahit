@@ -1,0 +1,62 @@
+{
+  "web": {
+    "imageLeft": {
+      "intersection": 1117,
+      "union": 1122,
+      "different": 5,
+      "iou": 0.995544
+    },
+    "imageRight": {
+      "intersection": 1080,
+      "union": 1081,
+      "different": 1,
+      "iou": 0.999075
+    },
+    "combined": {
+      "intersection": 2197,
+      "union": 2203,
+      "different": 6,
+      "iou": 0.997276
+    }
+  },
+  "lite": {
+    "imageLeft": {
+      "intersection": 1095,
+      "union": 1126,
+      "different": 31,
+      "iou": 0.972469
+    },
+    "imageRight": {
+      "intersection": 1072,
+      "union": 1086,
+      "different": 14,
+      "iou": 0.987109
+    },
+    "combined": {
+      "intersection": 2167,
+      "union": 2212,
+      "different": 45,
+      "iou": 0.979656
+    }
+  },
+  "master": {
+    "imageLeft": {
+      "intersection": 1121,
+      "union": 1123,
+      "different": 2,
+      "iou": 0.998219
+    },
+    "imageRight": {
+      "intersection": 1078,
+      "union": 1083,
+      "different": 5,
+      "iou": 0.995383
+    },
+    "combined": {
+      "intersection": 2199,
+      "union": 2206,
+      "different": 7,
+      "iou": 0.996827
+    }
+  }
+}

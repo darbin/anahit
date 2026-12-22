@@ -1,0 +1,23 @@
+name: Website problem
+description: Something on anahit.online does not load or look right
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: What you expected, what you saw, and the page or view (for example ?inspect=left).
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: iPhone 15, Safari 19 / Windows 11, Chrome 159
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Optional. Paste an image here.

@@ -1,0 +1,37 @@
+{
+  "Prins": {
+    "pixels": 29590,
+    "previous": 26.932,
+    "current": 22.849
+  },
+  "curls": {
+    "box": [
+      158,
+      90,
+      109,
+      60
+    ],
+    "previous": 26.119,
+    "current": 23.944
+  },
+  "Low": {
+    "pixels": 47058,
+    "previous": 37.328,
+    "current": 37.011
+  },
+  "Turn": {
+    "pixels": 70260,
+    "previous": 24.92,
+    "current": 24.619
+  },
+  "Side": {
+    "pixels": 66823,
+    "previous": 39.072,
+    "current": 39.253
+  },
+  "Detail": {
+    "pixels": 108827,
+    "previous": 37.127,
+    "current": 37.561
+  }
+}

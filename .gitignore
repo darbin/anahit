@@ -1,0 +1,47 @@
+# Secrets: never commit
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+
+# Dependencies and caches
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Archives and offline bundles (published as GitHub release assets instead)
+*.zip
+/Anahit.html
+/Ahanit-Project.html
+/Face-match.html
+/Changes.html
+/Mobile-check.html
+
+# Master mesh: 137 MB, over GitHub's 100 MB file limit (release asset)
+/master/*.glb
+
+# Compiled native tools (rebuilt by `npm run geometry`)
+/tools/bake
+/tools/raster
+/tools/bronze-plate
+
+# Test and tool output
+/test-results/
+/playwright-report/
+/.playwright-mcp/
+
+# Deploy staging (built by `npm run stage`)
+/dist/
+/.wrangler/
+
+# Local working notes
+/HANDOFF.md
+/docs/work-log.md
+
+# Local film exports
+*.mp4
+/*-Social-Cover.jpg
+/*-Social-Post.txt

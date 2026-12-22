@@ -1,0 +1,31 @@
+{
+  "name": "anahit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/pack.mjs",
+    "serve": "python3 -m http.server 8000 --directory site --bind 127.0.0.1",
+    "film": "sh tools/film.sh",
+    "film:social": "ANAHIT_SOCIAL=1 sh tools/film.sh",
+    "geometry": "sh tools/rebuild.sh",
+    "test": "node tools/check.mjs && python3 tools/check-coiffure.py && python3 tools/check-hands.py",
+    "test:viewer": "playwright test qa/stance.spec.mjs qa/hair.spec.mjs qa/anatomy.spec.mjs qa/portrait.spec.mjs qa/history.spec.mjs qa/right.spec.mjs qa/angles.spec.mjs qa/export-film.spec.mjs --workers=1",
+    "stage": "node tools/stage.mjs",
+    "deploy": "node tools/stage.mjs && wrangler deploy"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.7",
+    "playwright": "1.65.1",
+    "wrangler": "4.176.2"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "repository": "github:darbin/anahit",
+  "homepage": "https://anahit.online"
+}

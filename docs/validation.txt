@@ -1,0 +1,197 @@
+Anahit Project, edition 18. Geometry and browser review.
+The 35 paired dimensions are fit constraints on the photo-based meshes.
+Differences are numerical residuals of the model fit. They do not give the
+physical measurement uncertainty of either original hand.
+
+Edition 17 web jaw comparison, sampled before the new blend
+Profile -1 median and 95th percentile in degrees   36.56  91.92
+Profile  1 median and 95th percentile in degrees   49.66  79.89
+
+npm notice run anahit@1.0.0 test
+npm notice run node tools/check.mjs && python3 tools/check-coiffure.py && python3 tools/check-hands.py
+site/assets/lite.glb 728427 triangles
+site/assets/anahit.glb 1961162 triangles
+master/Anahit.glb 5428198 triangles
+Model, camera, reference pixel and offline asset checks passed.
+Chin closed along 350 rim edges
+Head 8151 vertices adjusted in the mouth or jaw. Max shift outside jaw 0.00034 pixels
+Maximum replay coordinate difference 0.00088 pixels
+Profile -1 jaw normal turn, median and 95th percentile [0.34 3.55]
+Profile 1 jaw normal turn, median and 95th percentile [0.47 4.52]
+Verified unchanged left hand, eyes, ears, body and garments since edition 17
+web identical geometry on 5 meshes. Changed only ['Fall', 'Grip', 'Hair', 'Hand', 'Head', 'Inlay', 'InlayCore', 'InlayIris', 'Lip', 'Neck', 'Right', 'Void']
+Chin closed along 203 rim edges
+Head 2752 vertices adjusted in the mouth or jaw. Max shift outside jaw 0.000329 pixels
+Maximum replay coordinate difference 0.000706 pixels
+Profile -1 jaw normal turn, median and 95th percentile [0.6 4.4]
+Profile 1 jaw normal turn, median and 95th percentile [0.46 9.02]
+Verified unchanged left hand, eyes, ears, body and garments since edition 17
+lite identical geometry on 5 meshes. Changed only ['Fall', 'Grip', 'Hair', 'Hand', 'Head', 'Inlay', 'InlayCore', 'InlayIris', 'Lip', 'Neck', 'Right', 'Void']
+Chin closed along 578 rim edges
+Head 22200 vertices adjusted in the mouth or jaw. Max shift outside jaw 0.000345 pixels
+Maximum replay coordinate difference 0.001004 pixels
+Profile -1 jaw normal turn, median and 95th percentile [0.32 3.63]
+Profile 1 jaw normal turn, median and 95th percentile [0.49 4.54]
+Verified unchanged left hand, eyes, ears, body and garments since edition 17
+master identical geometry on 5 meshes. Changed only ['Fall', 'Grip', 'Hair', 'Hand', 'Head', 'Lip', 'Neck', 'Right', 'Void']
+Paired finger measurements from site/assets/anahit.glb
+Lengths of guide segments and two diameters at 56, 33.5 and 11.5 mm from the tip. All values in mm.
+little  L  84.787  17.873  17.397  19.167  16.736  18.383  17.900
+little  R  84.787  17.873  17.397  19.167  16.736  18.383  17.900
+ring    L  93.932  22.054  20.719  20.067  17.898  19.064  15.894
+ring    R  93.932  22.054  20.719  20.067  17.898  19.064  15.894
+middle  L 103.278  25.435  24.014  24.857  22.780  23.324  20.141
+middle  R 103.278  25.435  24.014  24.857  22.780  23.324  20.141
+index   L  80.682  24.698  20.941  26.130  20.176  23.955  17.922
+index   R  80.682  24.698  20.941  26.130  20.176  23.955  17.922
+thumb   L  80.560  25.498  27.751  24.548  26.103  22.919  24.280
+thumb   R  80.561  25.498  27.751  24.548  26.103  22.919  24.280
+Largest difference in 35 measurements 0.00024 mm
+little to ring minimum sampled lateral gap 3.54 mm
+ring to middle minimum sampled lateral gap 1.93 mm
+middle to index minimum sampled lateral gap 3.37 mm
+index to thumb minimum sampled lateral gap 33.98 mm
+Wrist left 87.45 mm, right 87.56 mm
+Finger span left 106.08 mm, right 106.34 mm
+Right arm closed, 105728 triangles, minimum angle 8.64 degrees
+0 of 69872 overlapping front-view samples have cloth in front of the right hand.
+Nearest pad to cloth signed distance along the view axis is -0.00 cm.
+little pad centre +0.049 cm
+little nearest sample +0.000 cm
+ring pad centre +0.019 cm
+ring nearest sample +0.002 cm
+middle pad centre +0.035 cm
+middle nearest sample -0.000 cm
+index pad centre +0.091 cm
+index nearest sample -0.003 cm
+thumb pad centre +0.037 cm
+thumb nearest sample +0.009 cm
+Right sole, heel through toes in cm [0.008, 0.008, 0.008, 0.008, 0.008, 0.009, 0.012]
+Left sole, heel through toes in cm [0.008, 0.008, 0.008, 0.008, 0.008, 0.009, 0.012]
+Left little tip visible in 249 of 249 samples
+Left ring tip visible in 249 of 249 samples
+Left middle tip visible in 249 of 249 samples
+Paired finger measurements from site/assets/lite.glb
+Lengths of guide segments and two diameters at 56, 33.5 and 11.5 mm from the tip. All values in mm.
+little  L  83.608  17.427  17.256  18.743  15.869  18.322  17.595
+little  R  83.608  17.427  17.256  18.743  15.869  18.322  17.595
+ring    L  93.604  22.129  20.939  20.086  18.100  19.175  15.640
+ring    R  93.604  22.129  20.939  20.086  18.100  19.175  15.640
+middle  L 103.067  25.350  24.021  24.412  22.696  22.830  19.797
+middle  R 103.067  25.350  24.021  24.412  22.696  22.830  19.797
+index   L  80.395  24.465  20.865  25.842  20.075  23.667  17.761
+index   R  80.395  24.465  20.865  25.842  20.075  23.667  17.761
+thumb   L  80.668  25.279  27.807  24.269  25.990  22.663  24.066
+thumb   R  80.668  25.279  27.807  24.269  25.990  22.663  24.066
+Largest difference in 35 measurements 0.00030 mm
+little to ring minimum sampled lateral gap 3.75 mm
+ring to middle minimum sampled lateral gap 2.04 mm
+middle to index minimum sampled lateral gap 3.38 mm
+index to thumb minimum sampled lateral gap 34.08 mm
+Wrist left 87.08 mm, right 87.56 mm
+Finger span left 105.42 mm, right 106.05 mm
+Right arm closed, 105728 triangles, minimum angle 8.64 degrees
+0 of 69650 overlapping front-view samples have cloth in front of the right hand.
+Nearest pad to cloth signed distance along the view axis is 0.00 cm.
+little pad centre +0.069 cm
+little nearest sample +0.003 cm
+ring pad centre +0.039 cm
+ring nearest sample +0.022 cm
+middle pad centre +0.057 cm
+middle nearest sample +0.022 cm
+index pad centre +0.102 cm
+index nearest sample +0.016 cm
+thumb pad centre +0.047 cm
+thumb nearest sample +0.010 cm
+Right sole, heel through toes in cm [0.008, 0.008, 0.008, 0.008, 0.009, 0.01, 0.014]
+Left sole, heel through toes in cm [0.008, 0.008, 0.008, 0.008, 0.009, 0.009, 0.015]
+Left little tip visible in 249 of 249 samples
+Left ring tip visible in 249 of 249 samples
+Left middle tip visible in 249 of 249 samples
+Paired finger measurements from master/Anahit.glb
+Lengths of guide segments and two diameters at 56, 33.5 and 11.5 mm from the tip. All values in mm.
+little  L  84.927  17.811  17.218  19.155  16.685  18.456  18.005
+little  R  84.927  17.811  17.218  19.155  16.685  18.456  18.005
+ring    L  94.184  22.133  20.785  20.211  17.882  19.059  15.833
+ring    R  94.184  22.132  20.785  20.211  17.882  19.059  15.833
+middle  L 103.449  25.399  24.189  24.663  22.925  23.111  19.751
+middle  R 103.449  25.399  24.189  24.663  22.925  23.111  19.751
+index   L  80.692  24.793  20.958  26.267  20.223  24.075  17.944
+index   R  80.692  24.793  20.958  26.267  20.223  24.075  17.944
+thumb   L  80.636  25.603  27.906  24.622  26.227  22.982  24.422
+thumb   R  80.637  25.603  27.906  24.622  26.227  22.982  24.421
+Largest difference in 35 measurements 0.00029 mm
+little to ring minimum sampled lateral gap 3.57 mm
+ring to middle minimum sampled lateral gap 2.00 mm
+middle to index minimum sampled lateral gap 3.23 mm
+index to thumb minimum sampled lateral gap 33.94 mm
+Wrist left 87.70 mm, right 87.56 mm
+Finger span left 106.30 mm, right 106.45 mm
+Right arm closed, 422912 triangles, minimum angle 8.71 degrees
+0 of 69923 overlapping front-view samples have cloth in front of the right hand.
+Nearest pad to cloth signed distance along the view axis is -0.01 cm.
+little pad centre +0.042 cm
+little nearest sample -0.006 cm
+ring pad centre +0.021 cm
+ring nearest sample +0.004 cm
+middle pad centre +0.053 cm
+middle nearest sample +0.016 cm
+index pad centre +0.091 cm
+index nearest sample -0.004 cm
+thumb pad centre +0.032 cm
+thumb nearest sample +0.008 cm
+Right sole, heel through toes in cm [0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.011]
+Left sole, heel through toes in cm [0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.011]
+Left little tip visible in 249 of 249 samples
+Left ring tip visible in 249 of 249 samples
+Left middle tip visible in 249 of 249 samples
+
+33 Playwright tests passed in Chrome. English, Armenian, desktop and phone layouts.
+Surface toggled by click and touch. Tested the finish after closing and reopening.
+Verified the dock in both languages at 21 screen sizes with the panel open and closed.
+The 2026 timeline and the opening of the 3D study passed in both languages.
+Twelve WebGL sheets cover 48 angles in each of bronze, clay and wireframe.
+The portable comparison contains 17 before and after pairs.
+All 1,140 film frames rendered and the H.264 export decoded without errors.
+[STREAM]
+codec_name=h264
+width=1920
+height=1080
+duration=38.000000
+nb_frames=1140
+[SIDE_DATA]
+[/SIDE_DATA]
+[/STREAM]
+
+Social edition with ten English captions. Checks ran on every rendered frame.
+The caption bounds exclude the bottom 380 pixels and the rightmost 149 pixels.
+All frames were decoded and checked for blank output and unexpected cuts.
+Anahit-Film.mp4 Decoded 1140 frames. Frame count, dimensions, streams, duration and fast start checked.
+Anahit-Social.mp4 Decoded 1140 frames. Frame count, dimensions, streams, duration and fast start checked.
+Minimum 99.7th percentile luma across the social film 151.0 Large frame changes [ 114  228  456  570  684  685  798 1026]
+[STREAM]
+codec_name=h264
+width=1080
+height=1920
+pix_fmt=yuv420p
+r_frame_rate=30/1
+duration=38.000000
+bit_rate=6354041
+nb_frames=1140
+[SIDE_DATA]
+[/SIDE_DATA]
+[/STREAM]
+[STREAM]
+codec_name=aac
+sample_rate=48000
+channels=2
+r_frame_rate=0/0
+duration=38.000000
+bit_rate=191892
+nb_frames=1783
+[/STREAM]
+
+Input Integrated:    -15.0 LUFS
+Input True Peak:      -5.8 dBTP
+Input LRA:             3.7 LU
+Input Threshold:     -25.1 LUFS
