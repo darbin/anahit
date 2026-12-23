@@ -5,6 +5,7 @@ import {registeredCamera,plot} from './fit.js'
 import * as T from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import { bronze, uniforms as U } from './bronze.js'
 import { gallery } from './gallery.js'
 
@@ -345,9 +346,9 @@ async function asset(name){
 }
 async function model(q){
  const id=++loadId
- const file=q==='performance'?'lite.glb':'anahit.glb'
+ const file=q==='performance'?'lite-view.glb':'anahit-view.glb'
  if(shape?.userData.file===file)return
- const gltf=await new GLTFLoader().parseAsync(await asset(file),'')
+ const gltf=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(await asset(file),'')
  if(loadId!==id)return
  if(shape){scene.remove(shape);shape.traverse(m=>{if(m.isMesh){m.geometry.dispose();m.material.dispose()}})}
  shape=gltf.scene;shape.userData.file=file

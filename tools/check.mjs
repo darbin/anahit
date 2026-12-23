@@ -3,8 +3,10 @@ import assert from 'node:assert/strict'
 import {readFileSync as read} from 'node:fs'
 import {execFileSync} from 'node:child_process'
 import {gunzipSync} from 'node:zlib'
+import {createHash} from 'node:crypto'
 import {Vector3} from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
+import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import {wire} from '../src/wire.js'
 import {bronze} from '../src/bronze.js'
 
@@ -31,9 +33,9 @@ for(const [name,record] of Object.entries(fits)){
 assert.ok(fits.Prins.afterRMS<2.5)
 assert.equal(Object.keys(fits).length,11)
 let previous=0
-for(const file of ['site/assets/lite.glb','site/assets/anahit.glb','master/Anahit.glb']){
+for(const file of ['site/assets/lite.glb','site/assets/lite-view.glb','site/assets/anahit.glb','site/assets/anahit-view.glb','master/Anahit.glb']){
  const raw=read(file)
- const {scene,scenes}=await new GLTFLoader().parseAsync(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength),'')
+ const {scene,scenes}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength),'')
  assert.equal(scenes.length,file.startsWith('master')?1:2)
  assert.ok(!scene.getObjectByName('Inlay'))
  if(scenes[1])assert.deepEqual(scenes[1].children.map(o=>o.name).sort(),['Inlay','InlayCore','InlayIris'])
@@ -67,14 +69,19 @@ for(const file of ['site/assets/lite.glb','site/assets/anahit.glb','master/Anahi
   assert.ok(index.array.every(i=>i<a.position.count))
   triangles+=index.count/3
  })
- assert.ok(triangles>previous)
+ if(file.endsWith('-view.glb')){
+  // The viewer's copy must come from the current model. Otherwise run npm run compact.
+  const {asset}=JSON.parse(raw.subarray(20,20+raw.readUInt32LE(12)))
+  assert.equal(asset.extras.source,createHash('sha256').update(read(file.replace('-view',''))).digest('hex'),file+' is out of date')
+  assert.equal(triangles,previous)
+ }else assert.ok(triangles>previous)
  previous=triangles
  console.log(file,triangles,'triangles')
 }
 const offline=read('Anahit.html','utf8')
 assert.match(offline,/<title>Anahit Project<\/title>/)
 const packed=JSON.parse(offline.match(/<script>window\.packed=(.*?)<\/script>/s)[1])
-for(const f of ['anahit.glb','lite.glb','alloy.webp','Bronze.png','Sitter.png','Sitter-full.png','Garni.png',...Object.values(photos).map(p=>p.file)])assert.ok(gunzipSync(Buffer.from(packed[f],'base64')).equals(read('site/assets/'+f)),f)
+for(const f of ['anahit-view.glb','lite-view.glb','alloy.webp','Bronze.png','Sitter.png','Sitter-full.png','Garni.png',...Object.values(photos).map(p=>p.file)])assert.ok(gunzipSync(Buffer.from(packed[f],'base64')).equals(read('site/assets/'+f)),f)
 for(const prefix of ['','site/']){
  const page=read(prefix+'Face-match.html','utf8')
  assert.ok(page.includes('"viewer":"'+(prefix?'index':'Anahit')+'.html"')&&!page.includes('/*DATA*/'))
