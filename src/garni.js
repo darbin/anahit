@@ -1,10 +1,13 @@
 import * as T from 'three'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 
+// Height of the pavement under the plinth, in metres.
+export const GROUND=-.1155
+
 // Interpretive display environments. The panorama is a generated view of the
 // terrace, while the portico is modelled in metres with the sculpture at zero.
 export function garni(scene,atlas,asset){
- const uniforms={plate:{value:null},inside:{value:0},ready:{value:0},narrow:{value:0}}
+ const uniforms={plate:{value:null},around:{value:null},atlas:{value:atlas},inside:{value:0},ready:{value:0},narrow:{value:0}}
  const sky=new T.Mesh(new T.SphereGeometry(38,48,26),new T.ShaderMaterial({
   depthWrite:false,side:T.BackSide,uniforms,
   vertexShader:`
@@ -15,22 +18,59 @@ export function garni(scene,atlas,asset){
    }`,
   fragmentShader:`
    varying vec3 ray;
-   uniform sampler2D plate;
+   uniform sampler2D plate,around,atlas;
    uniform float inside,ready,narrow;
+   const float GROUND=${GROUND.toFixed(4)},EDGE=11.,TURN=6.2831853;
+   // Texture units per radian around the terrace and per metre of height.
+   const float ACROSS=.457,RISE=.0759,FOOT=.363;
+   // The plate spans the front of the terrace. A second picture, built from the
+   // same mountains by tools/garni-around.py, closes the circle behind the visitor.
+   const float START=.89,WIDTH=TURN*ACROSS-START;
+   vec3 panorama(float a,float y){
+     float x=a*ACROSS+mix(.389,.514,narrow);
+     if(x<0.)x+=TURN*ACROSS;
+     y=clamp(y,.018,.989);
+     if(x<START)return textureLod(plate,vec2(x,y),0.).rgb;
+     return textureLod(around,vec2((x-START)/WIDTH,1.-(1.-y)*887./640.),0.).rgb;
+   }
+   float random(vec2 p){return fract(sin(dot(p,vec2(41.7,289.3)))*4375.85);}
+   vec3 paving(vec2 p){
+     p=mat2(.96,.28,-.28,.96)*p;
+     float row=floor(p.y/.71),wide=.86+.5*random(vec2(row,3.));
+     float along=p.x/wide+random(vec2(row,7.));
+     vec2 cell=vec2(floor(along),row),q=vec2(fract(along)*wide,fract(p.y/.71)*.71);
+     float gap=min(min(q.x,wide-q.x),min(q.y,.71-q.y)),soft=max(length(fwidth(p)),.004);
+     float joint=(1.-smoothstep(.005,.008+soft,gap))*min(1.,.016/soft);
+     vec3 grit=texture2D(atlas,p*.31).rgb,fine=texture2D(atlas,p*1.37).rgb;
+     float tone=.74+.3*random(cell)+.42*(grit.r-.5)+.34*(fine.g-.5);
+     return vec3(.35,.277,.247)*tone*(1.-.55*joint);
+   }
    void main(){
-     vec3 d=normalize(ray);
-     float a=atan(d.x,-d.z)+.205;
-     a=atan(sin(a),cos(a));
-     // Use the full-resolution central terrace for the opening view.
-     // Extend the lateral mountain ridges around the reverse orbit.
-     float x=mix(.389,.514,narrow)+a*.738;
-     if(x<.032)x=.032+.322*abs(sin((x-.032)*2.95));
-     if(x>.976)x=.976-.26*abs(sin((x-.976)*3.77));
-     if(inside>.5)x=.231+.19*sin(a*2.+.7);
-     float y=.591+1.346*d.y;
-     vec3 cloud=texture2D(plate,vec2(x,clamp(y,.018,.989))).rgb;
-     cloud=mix(cloud,vec3(.142,.36,.69),smoothstep(.86,1.22,y));
-     cloud=mix(cloud,vec3(.204,.155,.123),1.-smoothstep(-.07,.13,y));
+     vec3 d=normalize(ray),cloud;
+     if(inside>.5){
+       float a=atan(d.x,-d.z)+.205,y=.591+1.346*d.y;
+       cloud=texture2D(plate,vec2(.231+.19*sin(a*2.+.7),clamp(y,.018,.989))).rgb;
+       cloud=mix(cloud,vec3(.142,.36,.69),smoothstep(.86,1.22,y));
+       cloud=mix(cloud,vec3(.204,.155,.123),1.-smoothstep(-.07,.13,y));
+     }else{
+       // A stone terrace lies under the sculpture. The view stands at its edge,
+       // so both turn together and meet along the same line from any angle.
+       vec2 eye=cameraPosition.xz;
+       float down=d.y<0.?(GROUND-cameraPosition.y)/d.y:1e5;
+       vec2 stone=eye+d.xz*down;
+       float across=dot(d.xz,d.xz),b=dot(eye,d.xz);
+       float far=(-b+sqrt(max(0.,b*b-across*(dot(eye,eye)-EDGE*EDGE))))/max(across,1e-5);
+       bool floor_=down>0.&&down<far;
+       vec2 at=floor_?stone:eye+d.xz*far;
+       float a=atan(at.x,-at.y)+.205;
+       a=atan(sin(a),cos(a));
+       float height=cameraPosition.y+d.y*far-GROUND;
+       float y=FOOT+(floor_?-.012*(EDGE-length(stone)):RISE*height);
+       cloud=panorama(a,y);
+       cloud=mix(cloud,vec3(.142,.36,.69),smoothstep(.86,1.22,y));
+       vec3 slabs=paving(at);
+       if(floor_)cloud=mix(slabs,cloud,smoothstep(EDGE*.45,EDGE*.97,length(stone)));
+     }
      vec3 light=mix(vec3(.105,.098,.086),cloud,ready);
      gl_FragColor=vec4(light*.792,1.);
      #include <tonemapping_fragment>
@@ -48,16 +88,20 @@ export function garni(scene,atlas,asset){
     gl_FragColor=vec4(.033,.023,.018,.65*contact+.41*exp(-penDistance*penDistance*23.));
   }`
  }))
- penumbra.rotation.x=-Math.PI/2;penumbra.position.set(.051,-.1155,.08);penumbra.visible=false;scene.add(penumbra)
+ penumbra.rotation.x=-Math.PI/2;penumbra.position.set(.051,GROUND,.08);penumbra.visible=false;scene.add(penumbra)
  let portico,pending
- async function load(){
-   const url=URL.createObjectURL(new Blob([await asset('Garni.png')],{type:'image/png'}))
+ async function picture(file,type){
+   const url=URL.createObjectURL(new Blob([await asset(file)],{type}))
    try{
      const map=await new T.TextureLoader().loadAsync(url)
      map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
-     uniforms.plate.value=map;uniforms.ready.value=1
-     document.body.dataset.terrace='ready'
+     return map
    }finally{URL.revokeObjectURL(url)}
+ }
+ async function load(){
+   [uniforms.plate.value,uniforms.around.value]=await Promise.all([picture('Garni.png','image/png'),picture('Garni-around.jpg','image/jpeg')])
+   uniforms.ready.value=1
+   document.body.dataset.terrace='ready'
  }
  return (where,camera)=>{
     const inside=where==='portico',active=inside||where==='garni'
