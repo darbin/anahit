@@ -41,7 +41,7 @@ Only the maintainer can merge into `main`. Direct pushes and force-pushes to `ma
 
 ## Working locally
 
-Requirements: Node.js 20 or newer. For geometry work you also need Python 3 with NumPy and Pillow, and a C++17 compiler.
+Requirements: Node.js 22 or newer. For geometry work you also need Python 3 with NumPy and Pillow, and a C++17 compiler.
 
 ```sh
 npm ci              # install dependencies

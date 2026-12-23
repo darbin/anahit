@@ -13,7 +13,7 @@ Many contributors have never used git. Do the git and GitHub work for them:
 ## 1. Set up
 
 1. **Git.** Run `git --version`. If it's missing, install it from [git-scm.com](https://git-scm.com/downloads). On macOS, `xcode-select --install` also works.
-2. **Node.js 20 or newer.** Run `node --version`. If Node is missing or older than 20, install the LTS version from [nodejs.org](https://nodejs.org).
+2. **Node.js 22 or newer.** Run `node --version`. If Node is missing or older than 22, install the LTS version from [nodejs.org](https://nodejs.org).
 3. **GitHub CLI.** Run `gh --version`. If it's missing, install it using [cli.github.com](https://cli.github.com):
    - macOS with Homebrew: `brew install gh`
    - Windows: `winget install --id GitHub.cli`
@@ -27,9 +27,10 @@ Many contributors have never used git. Do the git and GitHub work for them:
    - First time: run `git clone --origin upstream https://github.com/darbin/anahit.git`, then `cd anahit`. The remote `upstream` always means `darbin/anahit`. The person's own copy on GitHub is created only when they first send a change (step 4.6).
    - Already downloaded: run `git status`, which should show no uncommitted changes. Then run `git fetch upstream`.
    - If the folder came from a plain `git clone` and its `origin` is `darbin/anahit`, run `git remote rename origin upstream`.
-6. **Git identity.** Always set it for this repository, unless the person asks for something else. Use their GitHub name and private GitHub address, so their real email is never published:
+6. **Git identity.** Always set it for this repository, unless the person asks for something else. Use their GitHub name and private GitHub address, so their real email stays out of their commits:
    - `git config user.name "$(gh api user --jq '.name // .login')"`
    - `git config user.email "$(gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"')"`
+   - That covers their own commits. When a pull request is merged, GitHub signs the result with the email of their account. Before the first pull request, ask them to turn on **Keep my email addresses private** at [github.com/settings/emails](https://github.com/settings/emails), and explain that their real email can appear in the public history otherwise.
 7. **Install.** Run `npm ci`.
    - It downloads about 350 MB and prints warnings about blocked install scripts and audit results. That's normal.
    - Don't run `npm audit fix` and don't approve install scripts.
@@ -61,6 +62,7 @@ Start a branch from the latest upstream version, with a short name: `git switch 
 - **Don't hand-edit generated files.** That covers `site/assets/*.glb`, `qa/plates/*` and the measurement files in `docs/*.json`. The geometry pipeline writes them.
 - **Geometry work is heavy.**
   - `npm run geometry` needs Python 3 with NumPy and Pillow, plus a C++17 compiler, and it takes a while.
+  - The viewer loads compact copies, `site/assets/lite-view.glb` and `anahit-view.glb`. `npm run geometry` refreshes them. If a model changes any other way, run `npm run compact`.
   - `npm test` also needs the master model. Download it with `gh release download --repo darbin/anahit --pattern Anahit.glb --dir master`.
 
 ## 3. Rules of the project
@@ -91,7 +93,7 @@ Start a branch from the latest upstream version, with a short name: `git switch 
    - `git diff --stat upstream/main...HEAD`: only the expected files should appear.
 
    Then run `git log -1 --format='%an <%ae>'`: the address must end in `@users.noreply.github.com`. If it doesn't, fix the identity (step 1.6) and run `git commit --amend --reset-author --no-edit`.
-4. **Preview.** `npm run build` also writes `Anahit.html` in the project folder: the whole site in one file, about 75 MB.
+4. **Preview.** `npm run build` also writes `Anahit.html` in the project folder: the whole site in one file, about 35 MB.
    - Open it for the person: `open Anahit.html` on macOS, `start Anahit.html` on Windows, or `xdg-open Anahit.html` on Linux.
    - Tell them where to look.
 5. **Ask.** Show a plain-language summary of what changed and why. Then ask two things:

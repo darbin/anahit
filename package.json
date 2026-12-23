@@ -25,7 +25,7 @@
     "wrangler": "4.176.2"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "license": "MIT",
   "repository": "github:darbin/anahit",

@@ -35,11 +35,11 @@ What I want to improve: (describe it here, or leave this line and ask me)
 
 - **Permission requests.** The assistant asks before it runs commands on your computer, such as installing the GitHub tool or downloading the project. Read each request and allow it if it concerns this project.
 - **A GitHub sign-in.** The first time, the assistant shows a short code and a link, or asks you to run one command. Open the link, enter the code and click **Authorize**. Never paste a password or token into the chat.
-- **A download.** The project, about 200 MB, plus about 350 MB of tools, goes into an `anahit` folder. Warnings during the install are normal.
+- **A download.** The project, about 330 MB, plus about 350 MB of tools, goes into an `anahit` folder. Warnings during the install are normal.
 - **A preview.** The assistant opens the rebuilt site from your computer so you can see the change.
 - **A summary and two questions.** Before anything leaves your computer, the assistant tells you what it changed. It then asks whether to send it, and whether you agree to share it under the project's open licences.
 - **A copy under your name.** The first time you send something, the project is copied to `github.com/YOUR-NAME/anahit`. Your change goes there, and from there to Rem as a **pull request**: your proposed change, waiting for review. The assistant gives you its link.
-- **Your name, not your email.** Your change is signed with your GitHub name and a private GitHub address, so your email stays hidden.
+- **Your name, not your email.** Your change is signed with your GitHub name and a private GitHub address. To keep your email hidden after the change is accepted too, turn on **Keep my email addresses private** in your [GitHub email settings](https://github.com/settings/emails) first.
 
 ## Step 3. After you send it
 
