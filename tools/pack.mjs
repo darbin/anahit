@@ -12,7 +12,7 @@ const page=template('index').replace('</body>',()=>'<script type="text/plain" id
 write('site/viewer.js',code)
 write('site/index.html',page.replace('<!--SCRIPT-->','<script src="./viewer.js"></script>'))
 copyFileSync('qa/plates/Bronze.png','site/assets/Bronze.png')
-const files=['Bronze.png','Garni.png','Garni-around.jpg','Sitter.png','Sitter-full.png','lite.glb','alloy.webp','anahit.glb',...Object.values(photos).map(p=>p.file)]
+const files=['Bronze.png','Garni.png','Garni-around.jpg','Sitter.png','Sitter-full.png','lite-view.glb','alloy.webp','anahit-view.glb',...Object.values(photos).map(p=>p.file)]
 const packed=Object.fromEntries(files.map(f=>[f,gzipSync(read('site/assets/'+f),{level:4}).toString('base64')]))
 write('Anahit.html',page.replace('<!--SCRIPT-->',()=>'<script>window.packed='+JSON.stringify(packed)+'</script><script>'+code.replace(/<\/script/gi,'<\\/script')+'</script>'))
 

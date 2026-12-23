@@ -98,7 +98,9 @@ The 12 left-hand landmarks sit within 6.3 px RMS of the museum view. These photo
 | [`site/assets/lite.glb`](site/assets/lite.glb) | 15 MB | Lightweight model, 728k triangles |
 | [`site/assets/anahit.glb`](site/assets/anahit.glb) | 48 MB | Web model, 1.96M triangles |
 | `Anahit.glb` in [releases](../../releases/latest) | 137 MB | Master model, 5.43M triangles, open eye sockets. Suitable for 3D printing |
-| `Anahit.html` in [releases](../../releases/latest) | 71 MB | The complete site in a single file. Works offline, no server needed |
+| `Anahit.html` in [releases](../../releases/latest) | 34 MB | The complete site in a single file. Works offline, no server needed |
+
+The viewer itself loads `lite-view.glb` and `anahit-view.glb`, compressed copies of the first two that some 3D programs cannot open. After changing a model, `npm run compact` rebuilds them.
 
 All models are glTF binary (`.glb`). Open them in Blender or any glTF viewer, or drag them onto [gltf-viewer.donmccurdy.com](https://gltf-viewer.donmccurdy.com/).
 

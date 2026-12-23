@@ -12,4 +12,5 @@ python3 tools/revision.py
 python3 tools/hair-comparison.py
 sh tools/plates.sh
 python3 tools/bronze-plate.py
+node tools/compact.mjs
 node tools/pack.mjs
