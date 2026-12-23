@@ -7,6 +7,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { bronze, uniforms as U } from './bronze.js'
 import { gallery } from './gallery.js'
+import { GROUND } from './garni.js'
 
 const $=id=>document.getElementById(id), all=q=>[...document.querySelectorAll(q)]
 const body=document.body, param=new URLSearchParams(location.search)
@@ -114,7 +115,7 @@ function pose(n) {
  const faceSpan=portrait&&intro?.94:portrait?.83:innerWidth/innerHeight<1.15&&intro?.81:.52
  const fullSpan=intro&&portrait?5.65:playing?3.05:portrait?3.87:innerHeight<710?3.72:3.61
  return [
-  [.05,1.156,.09,fullSpan,environment==='portico'?.91:.205,.024],[.005,2.116,.016,faceSpan,-.061,-.012],
+  [.05,1.156,.09,fullSpan,environment==='portico'?.91:.205,environment==='garni'?-.06:.024],[.005,2.116,.016,faceSpan,-.061,-.012],
   U.build.value===0 ? [.357,1.194,.215,faceSpan*.79,-.66,.27]
                     : [.315,1.152,.211,faceSpan*.95,-.38,.14],
   [.03,1.16,.1,fullSpan,0,.012],[.04,1.16,.08,fullSpan,Math.PI/2,.012],[.02,1.16,.08,fullSpan,Math.PI,.018],
@@ -295,6 +296,9 @@ function tick(now,shot){
   place(start.map((x,i)=>mix(x,p[i],ease(t))))
   if(t>=1)transition=null
  }
+ // Keep the visitor above the pavement at Garni.
+ const lowest=(GROUND+.12-orbit.target.y)/camera.position.distanceTo(orbit.target)
+ orbit.maxPolarAngle=isGarni()?Math.acos(Math.max(-1,Math.min(1,lowest))):Math.PI
  if(studyOrbit)studyOrbit.update(dt)
  else orbit.update(dt)
  body.toggleAttribute('data-garni',isGarni())
