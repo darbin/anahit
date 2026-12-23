@@ -9,12 +9,14 @@ const creator=read('src/creator.html','utf8')
 const byline=creator.replace('Created by|Նախագծի հեղինակ','by|Հեղինակ՝').replace('>Created by<','>by<')
 const template=name=>read('src/'+name+'.html','utf8').replace('<!--CREATOR-->',creator).replace('<!--BYLINE-->',byline)
 const page=template('index').replace('</body>',()=>'<script type="text/plain" id="notice">'+read('site/NOTICE.txt','utf8')+'</script></body>').replace('/*STYLE*/',read('src/style.css','utf8').replace(/url\((\w+\.woff2)\)/g,(_,file)=>'url(data:font/woff2;base64,'+read('fonts/'+file).toString('base64')+')'))
+// The offline pages are opened as files, so they carry the tab icon themselves.
+const offline=html=>html.replace('href="/icon.svg"',()=>'href="data:image/svg+xml;base64,'+read('site/icon.svg').toString('base64')+'"').replace('<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n','')
 write('site/viewer.js',code)
 write('site/index.html',page.replace('<!--SCRIPT-->','<script src="./viewer.js"></script>'))
 copyFileSync('qa/plates/Bronze.png','site/assets/Bronze.png')
 const files=['Bronze.png','Garni.png','Garni-around.jpg','Sitter.png','Sitter-full.png','lite-view.glb','alloy.webp','anahit-view.glb',...Object.values(photos).map(p=>p.file)]
 const packed=Object.fromEntries(files.map(f=>[f,gzipSync(read('site/assets/'+f),{level:4}).toString('base64')]))
-write('Anahit.html',page.replace('<!--SCRIPT-->',()=>'<script>window.packed='+JSON.stringify(packed)+'</script><script>'+code.replace(/<\/script/gi,'<\\/script')+'</script>'))
+write('Anahit.html',offline(page).replace('<!--SCRIPT-->',()=>'<script>window.packed='+JSON.stringify(packed)+'</script><script>'+code.replace(/<\/script/gi,'<\\/script')+'</script>'))
 
 
 // Keep the same grayscale samples used in the solver, including the exact
@@ -43,5 +45,5 @@ for(const id of ['Front','LeftHand','RightHand','RightProfile','Legs','Back','Mu
 }
 plates.Prins.Earlier='data:image/png;base64,'+read('qa/history/head-v10/Sculpt.png').toString('base64')
 for(const [prefix,viewer] of [['','Anahit.html'],['site/','index.html']]){
- write(prefix+'Face-match.html',study.replace('/*DATA*/',()=>JSON.stringify({metrics,plates,fits,viewer,photos,revision,focus,details})))
+ write(prefix+'Face-match.html',(prefix?study:offline(study)).replace('/*DATA*/',()=>JSON.stringify({metrics,plates,fits,viewer,photos,revision,focus,details})))
 }

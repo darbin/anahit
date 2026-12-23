@@ -80,6 +80,7 @@ for(const file of ['site/assets/lite.glb','site/assets/lite-view.glb','site/asse
 }
 const offline=read('Anahit.html','utf8')
 assert.match(offline,/<title>Anahit Project<\/title>/)
+for(const page of [offline,read('Face-match.html','utf8')])assert.doesNotMatch(page.slice(0,page.indexOf('<style>')),/<link[^>]+href="\//,'offline pages cannot load files from the site root')
 const packed=JSON.parse(offline.match(/<script>window\.packed=(.*?)<\/script>/s)[1])
 for(const f of ['anahit-view.glb','lite-view.glb','alloy.webp','Bronze.png','Sitter.png','Sitter-full.png','Garni.png','Garni-around.jpg',...Object.values(photos).map(p=>p.file)])assert.ok(gunzipSync(Buffer.from(packed[f],'base64')).equals(read('site/assets/'+f)),f)
 for(const prefix of ['','site/']){
