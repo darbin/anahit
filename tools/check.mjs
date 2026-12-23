@@ -81,7 +81,7 @@ for(const file of ['site/assets/lite.glb','site/assets/lite-view.glb','site/asse
 const offline=read('Anahit.html','utf8')
 assert.match(offline,/<title>Anahit Project<\/title>/)
 const packed=JSON.parse(offline.match(/<script>window\.packed=(.*?)<\/script>/s)[1])
-for(const f of ['anahit-view.glb','lite-view.glb','alloy.webp','Bronze.png','Sitter.png','Sitter-full.png','Garni.png',...Object.values(photos).map(p=>p.file)])assert.ok(gunzipSync(Buffer.from(packed[f],'base64')).equals(read('site/assets/'+f)),f)
+for(const f of ['anahit-view.glb','lite-view.glb','alloy.webp','Bronze.png','Sitter.png','Sitter-full.png','Garni.png','Garni-around.jpg',...Object.values(photos).map(p=>p.file)])assert.ok(gunzipSync(Buffer.from(packed[f],'base64')).equals(read('site/assets/'+f)),f)
 for(const prefix of ['','site/']){
  const page=read(prefix+'Face-match.html','utf8')
  assert.ok(page.includes('"viewer":"'+(prefix?'index':'Anahit')+'.html"')&&!page.includes('/*DATA*/'))
